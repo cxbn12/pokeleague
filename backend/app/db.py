@@ -16,7 +16,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB_PATH = REPO_ROOT / "data" / "snapshot.sqlite"
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS meta (
@@ -98,7 +98,8 @@ CREATE TABLE IF NOT EXISTS type_chart (
     PRIMARY KEY (attacking, defending)
 );
 
--- Curated categories PokeAPI does not flag (from data/classifications.yaml).
+-- Categories PokeAPI has no boolean for, derived from its abilities / genus at sync time;
+-- `source` records the evidence (e.g. 'ability:beast-boost').
 CREATE TABLE IF NOT EXISTS classification (
     species  TEXT NOT NULL,
     category TEXT NOT NULL CHECK (category IN ('paradox', 'ultra_beast')),
@@ -106,7 +107,15 @@ CREATE TABLE IF NOT EXISTS classification (
     PRIMARY KEY (species, category)
 );
 
--- Banned-category flags per variety. NULL means unknown (missing species data).
+-- Species whose data could not be trusted, e.g. PokeAPI-derived classification disagrees with
+-- the cross-check list. Any row here makes the species 'unknown' (never eligible).
+CREATE TABLE IF NOT EXISTS data_issue (
+    species TEXT NOT NULL,
+    issue   TEXT NOT NULL,
+    PRIMARY KEY (species, issue)
+);
+
+-- Banned-category flags per variety. flags_unknown = missing species data or a data issue.
 DROP VIEW IF EXISTS pokemon_flags;
 CREATE VIEW pokemon_flags AS
 SELECT
@@ -121,7 +130,8 @@ SELECT
             WHERE c.species = p.species AND c.category = 'paradox')     AS is_paradox,
     EXISTS (SELECT 1 FROM classification c
             WHERE c.species = p.species AND c.category = 'ultra_beast') AS is_ultra_beast,
-    (s.name IS NULL OR s.is_legendary IS NULL OR s.is_mythical IS NULL) AS flags_unknown
+    (s.name IS NULL OR s.is_legendary IS NULL OR s.is_mythical IS NULL
+     OR EXISTS (SELECT 1 FROM data_issue d WHERE d.species = p.species))  AS flags_unknown
 FROM pokemon p
 LEFT JOIN species s ON s.name = p.species;
 """

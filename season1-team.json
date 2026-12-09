@@ -1,0 +1,71 @@
+{
+  "season": "S1",
+  "team": [
+    {
+      "slot": 1,
+      "pokemon": "sunkern",
+      "ability": "chlorophyll",
+      "moves": [
+        "leaf-storm",
+        "double-edge",
+        "earth-power",
+        "energy-ball"
+      ]
+    },
+    {
+      "slot": 2,
+      "pokemon": "snom",
+      "ability": "shield-dust",
+      "moves": [
+        "bug-buzz",
+        "tera-blast",
+        "icy-wind",
+        "fairy-wind"
+      ]
+    },
+    {
+      "slot": 3,
+      "pokemon": "azurill",
+      "ability": "thick-fat",
+      "moves": [
+        "hyper-voice",
+        "alluring-voice",
+        "ice-beam",
+        "surf"
+      ]
+    },
+    {
+      "slot": 4,
+      "pokemon": "kricketot",
+      "ability": "shed-skin",
+      "moves": [
+        "lunge",
+        "tera-blast",
+        "skitter-smack",
+        "bug-bite"
+      ]
+    },
+    {
+      "slot": 5,
+      "pokemon": "ralts",
+      "ability": "synchronize",
+      "moves": [
+        "psychic",
+        "alluring-voice",
+        "hyper-voice",
+        "thunderbolt"
+      ]
+    },
+    {
+      "slot": 6,
+      "pokemon": "feebas",
+      "ability": "swift-swim",
+      "moves": [
+        "double-edge",
+        "waterfall",
+        "ice-beam",
+        "dragon-pulse"
+      ]
+    }
+  ]
+}

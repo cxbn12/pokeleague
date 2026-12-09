@@ -198,3 +198,44 @@ def test_aborted_sync_keeps_previous_snapshot(tmp_path, monkeypatch):
     monkeypatch.setattr(sync, "collect", fake_collect)
     assert sync.main(["--out", str(out)]) == 2
     assert out.read_bytes() == before
+
+
+# ---------------------------------------------------------------- previous snapshot robustness
+
+@pytest.mark.parametrize("content", [b"", b"this is not a sqlite database at all" * 10])
+def test_previous_pokemon_tolerates_empty_or_corrupt_file(tmp_path, content):
+    path = tmp_path / "snapshot.sqlite"
+    path.write_bytes(content)
+    assert sync.previous_pokemon(path) == set()
+
+
+def test_previous_pokemon_tolerates_db_without_tables(tmp_path):
+    path = tmp_path / "snapshot.sqlite"
+    db.connect(path, readonly=False).execute("CREATE TABLE other (x)").connection.close()
+    assert sync.previous_pokemon(path) == set()
+
+
+def test_previous_pokemon_reads_valid_snapshot(tmp_path):
+    path = tmp_path / "snapshot.sqlite"
+    conn = db.connect(path, readonly=False)
+    db.create_schema(conn)
+    conn.execute("INSERT INTO species(name) VALUES ('garchomp')")
+    conn.execute("INSERT INTO pokemon VALUES (445,'garchomp','garchomp',1,108,130,95,80,85,102,600,'dragon','ground')")
+    conn.commit()
+    conn.close()
+    assert sync.previous_pokemon(path) == {"garchomp"}
+
+
+def test_sync_succeeds_over_a_zero_byte_snapshot(tmp_path, monkeypatch):
+    """The crash seen in the manual project: a 0-byte snapshot.sqlite left by another tool."""
+    out = tmp_path / "snapshot.sqlite"
+    out.write_bytes(b"")
+
+    async def fake_collect(only):
+        return {"vg_info": {}, "type_rows": [], "species": [], "pokemon": [], "moves": [],
+                "rejected": [], "classifications": [], "data_issues": []}
+
+    monkeypatch.setattr(sync, "collect", fake_collect)
+    assert sync.main(["--out", str(out)]) == 0
+    assert out.stat().st_size > 0
+    assert (tmp_path / "manifest.json").exists()

@@ -1,0 +1,53 @@
+# Cross-check list for the banned categories PokeAPI has no boolean flag for.
+#
+# This file is NOT the data source. The sync derives both categories from PokeAPI itself:
+#   ultra_beast: the default variety has the ability `beast-boost`
+#   paradox:     the default variety has `protosynthesis` or `quark-drive`,
+#                or the species' English genus is "Paradox Pokémon"
+#
+# After deriving, the sync compares the result with the species below (only species present
+# in the snapshot are compared). Any disagreement is recorded in the `data_issue` table, which
+# marks the species as unknown, so it can never be eligible. The disagreement is also listed in
+# manifest.json and printed by the sync.
+#
+# Reference: the Ultra Beast and Paradox Pokémon lists in the Scarlet/Violet games and their DLC
+# (as also documented on Bulbapedia). Update this list when a new game adds members.
+
+ultra_beast:
+  - nihilego
+  - buzzwole
+  - pheromosa
+  - xurkitree
+  - celesteela
+  - kartana
+  - guzzlord
+  - poipole
+  - naganadel
+  - stakataka
+  - blacephalon
+
+paradox:
+  # Ancient (Scarlet)
+  - great-tusk
+  - scream-tail
+  - brute-bonnet
+  - flutter-mane
+  - slither-wing
+  - sandy-shocks
+  - roaring-moon
+  - walking-wake
+  - gouging-fire
+  - raging-bolt
+  - koraidon
+  # Future (Violet)
+  - iron-treads
+  - iron-bundle
+  - iron-hands
+  - iron-jugulis
+  - iron-moth
+  - iron-thorns
+  - iron-valiant
+  - iron-leaves
+  - iron-boulder
+  - iron-crown
+  - miraidon

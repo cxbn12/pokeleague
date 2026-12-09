@@ -31,6 +31,7 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+import yaml
 
 from app import db
 
@@ -51,6 +52,10 @@ STAT_KEYS = {
 KEEP_GENERATION = "generation-ix"
 MAX_BASE_STAT = 255
 MAX_REJECTED = 5
+CLASSIFICATIONS_FILE = db.REPO_ROOT / "data" / "classifications.yaml"
+ULTRA_BEAST_ABILITIES = {"beast-boost"}
+PARADOX_ABILITIES = {"protosynthesis", "quark-drive"}
+PARADOX_GENUS = "Paradox Pokémon"
 RETRY_STATUS = {429, 500, 502, 503, 504}
 MAX_RETRIES = 4
 
@@ -202,6 +207,49 @@ def kept_version_groups(learnset: list[tuple[str, str, str]], vg_info: dict[str,
     return keep
 
 
+# ---------------------------------------------------------------- banned categories PokeAPI has no flag for
+
+def derive_classifications(species: list[dict], pokemon: list[dict]) -> list[tuple[str, str, str]]:
+    """(species, category, source) rows derived from PokeAPI abilities and genus.
+
+    Uses the species' default variety: that is the form a Season entrant must use.
+    """
+    by_name = {p["name"]: p for p in pokemon}
+    rows = []
+    for s in species:
+        default = by_name.get(s["default_variety"])
+        abilities = {a for a, _, _ in default["abilities"]} if default else set()
+        ub = sorted(abilities & ULTRA_BEAST_ABILITIES)
+        if ub:
+            rows.append((s["name"], "ultra_beast", "+".join(f"ability:{a}" for a in ub)))
+        evidence = [f"ability:{a}" for a in sorted(abilities & PARADOX_ABILITIES)]
+        if s["genus"] == PARADOX_GENUS:
+            evidence.append(f"genus:{PARADOX_GENUS}")
+        if evidence:
+            rows.append((s["name"], "paradox", "+".join(evidence)))
+    return rows
+
+
+def load_cross_check(path: Path = CLASSIFICATIONS_FILE) -> dict[str, set[str]]:
+    raw = yaml.safe_load(path.read_text())
+    return {category: set(names) for category, names in raw.items()}
+
+
+def cross_check(derived: list[tuple[str, str, str]], listed: dict[str, set[str]],
+                present: set[str]) -> list[dict]:
+    """Disagreements between derived and listed categories, for species in this snapshot."""
+    derived_set = {(s, c) for s, c, _ in derived}
+    issues = []
+    for category, names in listed.items():
+        for s in sorted(names & present):
+            if (s, category) not in derived_set:
+                issues.append({"species": s, "issue": f"listed as {category} but not derived from PokeAPI"})
+    for s, c in sorted(derived_set):
+        if s not in listed.get(c, set()):
+            issues.append({"species": s, "issue": f"derived as {c} from PokeAPI but not in cross-check list"})
+    return issues
+
+
 # ---------------------------------------------------------------- fetching with a disk cache
 
 class Fetcher:
@@ -273,8 +321,15 @@ async def collect(only: list[str] | None) -> dict[str, Any]:
         move_names = sorted({m for p in pokemon for m, _, _ in p["learnset"]})
         moves = [parse_move(d) for d in await f.get_many([f"move/{n}" for n in move_names])]
 
+        classifications = derive_classifications(species, pokemon)
+        issues = cross_check(classifications, load_cross_check(), {s["name"] for s in species})
+        for i in issues:
+            print(f"classification issue: {i['species']}: {i['issue']}", file=sys.stderr)
+
         print(f"network calls: {f.network_calls}", file=sys.stderr)
         return {
+            "classifications": classifications,
+            "data_issues": issues,
             "vg_info": vg_info,
             "type_rows": [row for d in type_raw for row in parse_type_relations(d)],
             "species": species,
@@ -299,6 +354,10 @@ def write_snapshot(data: dict[str, Any], conn: sqlite3.Connection) -> dict[str, 
     conn.executemany(
         "INSERT INTO move VALUES (:id,:name,:type,:power,:accuracy,:priority,:damage_class,:pp)",
         data["moves"],
+    )
+    conn.executemany("INSERT INTO classification VALUES (?,?,?)", data.get("classifications", []))
+    conn.executemany(
+        "INSERT INTO data_issue VALUES (:species, :issue)", data.get("data_issues", [])
     )
     move_id = {m["name"]: m["id"] for m in data["moves"]}
 
@@ -328,18 +387,29 @@ def write_snapshot(data: dict[str, Any], conn: sqlite3.Connection) -> dict[str, 
         "learnset_rows": learnset_rows,
         "type_chart_rows": len(data["type_rows"]),
         "version_groups": len(vg_info),
+        "classifications": len(data.get("classifications", [])),
+        "data_issues": len(data.get("data_issues", [])),
     }
 
 
 def previous_pokemon(path: Path) -> set[str]:
-    """Names in the snapshot being replaced (empty on a first sync)."""
-    if not path.exists():
+    """Names in the snapshot being replaced.
+
+    An absent, empty (0-byte) or unreadable file counts as "no previous snapshot": it holds
+    nothing worth protecting, and the sync replaces it atomically at the end. Tools such as
+    SQLite viewers create 0-byte files just by opening a missing path.
+    """
+    if not path.exists() or path.stat().st_size == 0:
         return set()
-    conn = db.connect(path)
     try:
-        return {r["name"] for r in conn.execute("SELECT name FROM pokemon")}
-    finally:
-        conn.close()
+        conn = db.connect(path)
+        try:
+            return {r["name"] for r in conn.execute("SELECT name FROM pokemon")}
+        finally:
+            conn.close()
+    except sqlite3.DatabaseError as e:  # "no such table", "file is not a database", ...
+        print(f"warning: previous snapshot unreadable ({e}); treating as first sync", file=sys.stderr)
+        return set()
 
 
 def sha256(path: Path) -> str:
@@ -388,6 +458,7 @@ def main(argv: list[str] | None = None) -> int:
         "schema_version": db.SCHEMA_VERSION,
         "counts": counts,
         "rejected": data["rejected"],
+        "data_issues": data["data_issues"],
         "sha256": sha256(out),
     }
     manifest_path = out.with_name("manifest.json" if out.name == "snapshot.sqlite" else f"{out.stem}.manifest.json")
