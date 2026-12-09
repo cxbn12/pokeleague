@@ -1,0 +1,18 @@
+{
+  "snapshot_version": "20261209T144609Z",
+  "created_at": "2026-12-09T14:46:09+00:00",
+  "source": "https://pokeapi.co/api/v2",
+  "mode": "full",
+  "only": null,
+  "schema_version": 2,
+  "counts": {
+    "species": 1025,
+    "pokemon": 1351,
+    "moves": 834,
+    "learnset_rows": 107867,
+    "type_chart_rows": 324,
+    "version_groups": 32
+  },
+  "rejected": [],
+  "sha256": "9beda4180cd28c8a55c66a5e68d0c628c15a360ecbb531f4fff10b75676fa984"
+}
