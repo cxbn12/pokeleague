@@ -1,0 +1,12 @@
+{
+  "name": "sample-balanced",
+  "description": "Hand-picked balanced opponent for the battle demo; not part of the evaluation pools (Block 3 adds those under optimization/ and holdout/). Uses Pokémon and moves legal in Scarlet/Violet.",
+  "team": [
+    {"slot": 1, "pokemon": "garchomp", "ability": "rough-skin", "moves": ["earthquake", "outrage", "stone-edge", "fire-fang"]},
+    {"slot": 2, "pokemon": "corviknight", "ability": "pressure", "moves": ["brave-bird", "body-press", "iron-head"]},
+    {"slot": 3, "pokemon": "rotom-wash", "ability": "levitate", "moves": ["hydro-pump", "thunderbolt"]},
+    {"slot": 4, "pokemon": "azumarill", "ability": "huge-power", "moves": ["play-rough", "liquidation", "ice-punch"]},
+    {"slot": 5, "pokemon": "tyranitar", "ability": "sand-stream", "moves": ["stone-edge", "crunch", "earthquake"]},
+    {"slot": 6, "pokemon": "gengar", "ability": "cursed-body", "moves": ["shadow-ball", "sludge-bomb", "focus-blast"]}
+  ]
+}

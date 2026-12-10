@@ -76,6 +76,10 @@ class Dex:
         }
         self._move_by_id = {m.id: m for m in self.moves.values()}
         self.vg_order = {r["name"]: r["ord"] for r in conn.execute("SELECT name, ord FROM version_group")}
+        # attacking type -> defending type -> multiplier (0, 0.5, 1 or 2); missing pairs mean 1
+        self.type_chart: dict[str, dict[str, float]] = {}
+        for r in conn.execute("SELECT attacking, defending, multiplier FROM type_chart"):
+            self.type_chart.setdefault(r[0], {})[r[1]] = r[2]
 
     def mon(self, name: str) -> Mon | None:
         return self.mons.get(name)

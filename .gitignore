@@ -20,5 +20,6 @@ frontend/dist/
 # Private working documents (not part of the submission)
 *.pdf
 *.docx
+*.log
 EXECUTION_PLAN.md
 # Project brief / AI assistant notes (private)

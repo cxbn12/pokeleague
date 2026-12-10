@@ -1,0 +1,796 @@
+{
+ "winner": "p1",
+ "turns": 17,
+ "seed": 42,
+ "engine_version": "0.2.0",
+ "team_sizes": {
+  "p1": 6,
+  "p2": 6
+ },
+ "summary": [],
+ "events": [
+  {
+   "turn": 0,
+   "kind": "SEND_OUT",
+   "side": "p1",
+   "actor": "garchomp",
+   "hp_after": 183,
+   "max_hp": 183,
+   "detail": "slot 1"
+  },
+  {
+   "turn": 0,
+   "kind": "SEND_OUT",
+   "side": "p2",
+   "actor": "weavile",
+   "hp_after": 145,
+   "max_hp": 145,
+   "detail": "slot 1"
+  },
+  {
+   "turn": 1,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "weavile",
+   "target": "garchomp",
+   "move": "ice-shard",
+   "detail": "first:priority"
+  },
+  {
+   "turn": 1,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "weavile",
+   "target": "garchomp",
+   "move": "ice-shard",
+   "damage": 124,
+   "hp_after": 59,
+   "max_hp": 183,
+   "effectiveness": 4.0
+  },
+  {
+   "turn": 1,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "garchomp",
+   "target": "weavile",
+   "move": "outrage"
+  },
+  {
+   "turn": 1,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "garchomp",
+   "target": "weavile",
+   "move": "outrage",
+   "damage": 124,
+   "hp_after": 21,
+   "max_hp": 145,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 2,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "weavile",
+   "target": "garchomp",
+   "move": "ice-shard",
+   "detail": "first:priority"
+  },
+  {
+   "turn": 2,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "weavile",
+   "target": "garchomp",
+   "move": "ice-shard",
+   "damage": 59,
+   "hp_after": 0,
+   "max_hp": 183,
+   "effectiveness": 4.0
+  },
+  {
+   "turn": 2,
+   "kind": "FAINT",
+   "side": "p1",
+   "actor": "garchomp",
+   "detail": "by weavile ice-shard"
+  },
+  {
+   "turn": 2,
+   "kind": "SEND_OUT",
+   "side": "p1",
+   "actor": "dragonite",
+   "hp_after": 166,
+   "max_hp": 166,
+   "detail": "slot 2"
+  },
+  {
+   "turn": 3,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "dragonite",
+   "target": "weavile",
+   "move": "extreme-speed",
+   "detail": "first:priority"
+  },
+  {
+   "turn": 3,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "dragonite",
+   "target": "weavile",
+   "move": "extreme-speed",
+   "damage": 21,
+   "hp_after": 0,
+   "max_hp": 145,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 3,
+   "kind": "FAINT",
+   "side": "p2",
+   "actor": "weavile",
+   "detail": "by dragonite extreme-speed"
+  },
+  {
+   "turn": 3,
+   "kind": "SEND_OUT",
+   "side": "p2",
+   "actor": "tyranitar",
+   "hp_after": 175,
+   "max_hp": 175,
+   "detail": "slot 2"
+  },
+  {
+   "turn": 4,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "dragonite",
+   "target": "tyranitar",
+   "move": "outrage",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 4,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "dragonite",
+   "target": "tyranitar",
+   "move": "outrage",
+   "damage": 81,
+   "hp_after": 94,
+   "max_hp": 175,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 4,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "tyranitar",
+   "target": "dragonite",
+   "move": "stone-edge"
+  },
+  {
+   "turn": 4,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "tyranitar",
+   "target": "dragonite",
+   "move": "stone-edge",
+   "damage": 166,
+   "hp_after": 0,
+   "max_hp": 166,
+   "effectiveness": 2.0
+  },
+  {
+   "turn": 4,
+   "kind": "FAINT",
+   "side": "p1",
+   "actor": "dragonite",
+   "detail": "by tyranitar stone-edge"
+  },
+  {
+   "turn": 4,
+   "kind": "SEND_OUT",
+   "side": "p1",
+   "actor": "azumarill",
+   "hp_after": 175,
+   "max_hp": 175,
+   "detail": "slot 3"
+  },
+  {
+   "turn": 5,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "tyranitar",
+   "target": "azumarill",
+   "move": "stone-edge",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 5,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "tyranitar",
+   "target": "azumarill",
+   "move": "stone-edge",
+   "damage": 96,
+   "hp_after": 79,
+   "max_hp": 175,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 5,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "azumarill",
+   "target": "tyranitar",
+   "move": "play-rough"
+  },
+  {
+   "turn": 5,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "azumarill",
+   "target": "tyranitar",
+   "move": "play-rough",
+   "damage": 60,
+   "hp_after": 34,
+   "max_hp": 175,
+   "effectiveness": 2.0
+  },
+  {
+   "turn": 6,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "tyranitar",
+   "target": "azumarill",
+   "move": "stone-edge",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 6,
+   "kind": "MISS",
+   "side": "p2",
+   "actor": "tyranitar",
+   "target": "azumarill",
+   "move": "stone-edge"
+  },
+  {
+   "turn": 6,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "azumarill",
+   "target": "tyranitar",
+   "move": "play-rough"
+  },
+  {
+   "turn": 6,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "azumarill",
+   "target": "tyranitar",
+   "move": "play-rough",
+   "damage": 34,
+   "hp_after": 0,
+   "max_hp": 175,
+   "effectiveness": 2.0
+  },
+  {
+   "turn": 6,
+   "kind": "FAINT",
+   "side": "p2",
+   "actor": "tyranitar",
+   "detail": "by azumarill play-rough"
+  },
+  {
+   "turn": 6,
+   "kind": "SEND_OUT",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "hp_after": 125,
+   "max_hp": 125,
+   "detail": "slot 3"
+  },
+  {
+   "turn": 7,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "target": "azumarill",
+   "move": "hydro-pump",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 7,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "target": "azumarill",
+   "move": "hydro-pump",
+   "damage": 43,
+   "hp_after": 36,
+   "max_hp": 175,
+   "effectiveness": 0.5
+  },
+  {
+   "turn": 7,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "azumarill",
+   "target": "rotom-wash",
+   "move": "play-rough"
+  },
+  {
+   "turn": 7,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "azumarill",
+   "target": "rotom-wash",
+   "move": "play-rough",
+   "damage": 30,
+   "hp_after": 95,
+   "max_hp": 125,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 8,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "target": "azumarill",
+   "move": "hydro-pump",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 8,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "target": "azumarill",
+   "move": "hydro-pump",
+   "damage": 36,
+   "hp_after": 0,
+   "max_hp": 175,
+   "effectiveness": 0.5
+  },
+  {
+   "turn": 8,
+   "kind": "FAINT",
+   "side": "p1",
+   "actor": "azumarill",
+   "detail": "by rotom-wash hydro-pump"
+  },
+  {
+   "turn": 8,
+   "kind": "SEND_OUT",
+   "side": "p1",
+   "actor": "lucario",
+   "hp_after": 145,
+   "max_hp": 145,
+   "detail": "slot 4"
+  },
+  {
+   "turn": 9,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "lucario",
+   "target": "rotom-wash",
+   "move": "close-combat",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 9,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "lucario",
+   "target": "rotom-wash",
+   "move": "close-combat",
+   "damage": 73,
+   "hp_after": 22,
+   "max_hp": 125,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 9,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "target": "lucario",
+   "move": "hydro-pump"
+  },
+  {
+   "turn": 9,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "target": "lucario",
+   "move": "hydro-pump",
+   "damage": 96,
+   "hp_after": 49,
+   "max_hp": 145,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 10,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "lucario",
+   "target": "rotom-wash",
+   "move": "close-combat",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 10,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "lucario",
+   "target": "rotom-wash",
+   "move": "close-combat",
+   "damage": 22,
+   "hp_after": 0,
+   "max_hp": 125,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 10,
+   "kind": "FAINT",
+   "side": "p2",
+   "actor": "rotom-wash",
+   "detail": "by lucario close-combat"
+  },
+  {
+   "turn": 10,
+   "kind": "SEND_OUT",
+   "side": "p2",
+   "actor": "corviknight",
+   "hp_after": 173,
+   "max_hp": 173,
+   "detail": "slot 4"
+  },
+  {
+   "turn": 11,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "lucario",
+   "target": "corviknight",
+   "move": "close-combat",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 11,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "lucario",
+   "target": "corviknight",
+   "move": "close-combat",
+   "damage": 72,
+   "hp_after": 101,
+   "max_hp": 173,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 11,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "corviknight",
+   "target": "lucario",
+   "move": "brave-bird"
+  },
+  {
+   "turn": 11,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "corviknight",
+   "target": "lucario",
+   "move": "brave-bird",
+   "damage": 49,
+   "hp_after": 0,
+   "max_hp": 145,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 11,
+   "kind": "FAINT",
+   "side": "p1",
+   "actor": "lucario",
+   "detail": "by corviknight brave-bird"
+  },
+  {
+   "turn": 11,
+   "kind": "SEND_OUT",
+   "side": "p1",
+   "actor": "gengar",
+   "hp_after": 135,
+   "max_hp": 135,
+   "detail": "slot 5"
+  },
+  {
+   "turn": 12,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "gengar",
+   "target": "corviknight",
+   "move": "shadow-ball",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 12,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "gengar",
+   "target": "corviknight",
+   "move": "shadow-ball",
+   "damage": 67,
+   "hp_after": 34,
+   "max_hp": 173,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 12,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "corviknight",
+   "target": "gengar",
+   "move": "brave-bird"
+  },
+  {
+   "turn": 12,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "corviknight",
+   "target": "gengar",
+   "move": "brave-bird",
+   "damage": 103,
+   "hp_after": 32,
+   "max_hp": 135,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 13,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "gengar",
+   "target": "corviknight",
+   "move": "shadow-ball",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 13,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "gengar",
+   "target": "corviknight",
+   "move": "shadow-ball",
+   "damage": 34,
+   "hp_after": 0,
+   "max_hp": 173,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 13,
+   "kind": "FAINT",
+   "side": "p2",
+   "actor": "corviknight",
+   "detail": "by gengar shadow-ball"
+  },
+  {
+   "turn": 13,
+   "kind": "SEND_OUT",
+   "side": "p2",
+   "actor": "clefable",
+   "hp_after": 170,
+   "max_hp": 170,
+   "detail": "slot 5"
+  },
+  {
+   "turn": 14,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "gengar",
+   "target": "clefable",
+   "move": "sludge-bomb",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 14,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "gengar",
+   "target": "clefable",
+   "move": "sludge-bomb",
+   "damage": 144,
+   "hp_after": 26,
+   "max_hp": 170,
+   "effectiveness": 2.0
+  },
+  {
+   "turn": 14,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "clefable",
+   "target": "gengar",
+   "move": "moonblast"
+  },
+  {
+   "turn": 14,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "clefable",
+   "target": "gengar",
+   "move": "moonblast",
+   "damage": 32,
+   "hp_after": 0,
+   "max_hp": 135,
+   "effectiveness": 0.5
+  },
+  {
+   "turn": 14,
+   "kind": "FAINT",
+   "side": "p1",
+   "actor": "gengar",
+   "detail": "by clefable moonblast"
+  },
+  {
+   "turn": 14,
+   "kind": "SEND_OUT",
+   "side": "p1",
+   "actor": "snorlax",
+   "hp_after": 235,
+   "max_hp": 235,
+   "detail": "slot 6"
+  },
+  {
+   "turn": 15,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "clefable",
+   "target": "snorlax",
+   "move": "moonblast",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 15,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "clefable",
+   "target": "snorlax",
+   "move": "moonblast",
+   "damage": 52,
+   "hp_after": 183,
+   "max_hp": 235,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 15,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "snorlax",
+   "target": "clefable",
+   "move": "body-slam"
+  },
+  {
+   "turn": 15,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "snorlax",
+   "target": "clefable",
+   "move": "body-slam",
+   "damage": 26,
+   "hp_after": 0,
+   "max_hp": 170,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 15,
+   "kind": "FAINT",
+   "side": "p2",
+   "actor": "clefable",
+   "detail": "by snorlax body-slam"
+  },
+  {
+   "turn": 15,
+   "kind": "SEND_OUT",
+   "side": "p2",
+   "actor": "blissey",
+   "hp_after": 330,
+   "max_hp": 330,
+   "detail": "slot 6"
+  },
+  {
+   "turn": 16,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "blissey",
+   "target": "snorlax",
+   "move": "tackle",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 16,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "blissey",
+   "target": "snorlax",
+   "move": "tackle",
+   "damage": 9,
+   "hp_after": 174,
+   "max_hp": 235,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 16,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "snorlax",
+   "target": "blissey",
+   "move": "body-slam"
+  },
+  {
+   "turn": 16,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "snorlax",
+   "target": "blissey",
+   "move": "body-slam",
+   "damage": 232,
+   "hp_after": 98,
+   "max_hp": 330,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 17,
+   "kind": "MOVE",
+   "side": "p2",
+   "actor": "blissey",
+   "target": "snorlax",
+   "move": "tackle",
+   "detail": "first:speed"
+  },
+  {
+   "turn": 17,
+   "kind": "DAMAGE",
+   "side": "p2",
+   "actor": "blissey",
+   "target": "snorlax",
+   "move": "tackle",
+   "damage": 10,
+   "hp_after": 164,
+   "max_hp": 235,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 17,
+   "kind": "MOVE",
+   "side": "p1",
+   "actor": "snorlax",
+   "target": "blissey",
+   "move": "body-slam"
+  },
+  {
+   "turn": 17,
+   "kind": "DAMAGE",
+   "side": "p1",
+   "actor": "snorlax",
+   "target": "blissey",
+   "move": "body-slam",
+   "damage": 98,
+   "hp_after": 0,
+   "max_hp": 330,
+   "effectiveness": 1.0
+  },
+  {
+   "turn": 17,
+   "kind": "FAINT",
+   "side": "p2",
+   "actor": "blissey",
+   "detail": "by snorlax body-slam"
+  },
+  {
+   "turn": 17,
+   "kind": "WIN",
+   "side": "p1"
+  }
+ ]
+}
