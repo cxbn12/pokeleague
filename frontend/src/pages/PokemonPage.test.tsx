@@ -81,6 +81,14 @@ describe("PokemonPage", () => {
     expect(screen.getByRole("link", { name: "Garchomp Mega" }).getAttribute("href")).toBe("/pokemon/garchomp-mega");
   });
 
+  it("survives leaving the page when scrollTo returns a Promise, as in newer Chrome", async () => {
+    mockApi();
+    vi.stubGlobal("scrollTo", () => Promise.resolve());
+    const { unmount } = renderAt("/pokemon/garchomp");
+    expect(await screen.findByRole("heading", { level: 1, name: /Garchomp/ })).toBeTruthy();
+    expect(() => unmount()).not.toThrow();      // Back unmounts the page and runs effect cleanups
+  });
+
   it("moves a species-name URL to the default form's name, keeping the chips", async () => {
     const calls = mockApi();
     vi.stubGlobal("scrollTo", () => {});

@@ -29,7 +29,7 @@ To check a running stack: `scripts/smoke.sh` (11 checks through nginx, as a user
 cp seasons/s1.yaml seasons/s2.yaml        # edit the rules, e.g. {gt: 550, max: 0}
 docker compose run --rm -T api python -m scripts.export_team --season ../seasons/s2.yaml --out - > season2-team.json
 ```
-`--out -` writes the JSON to stdout, so this works without write access to the host folder. The
+`--out -` writes the JSON to stdout, so these works without write access to the host folder. The
 default budget is 110 s; the command prints the runtime, each stage's timing and the validation
 result. The running site picks up the new or edited season file on the next request, with no
 restart: Team → Season rules → `s2`.

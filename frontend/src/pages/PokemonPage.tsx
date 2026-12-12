@@ -13,7 +13,11 @@ export default function PokemonPage() {
   const { search } = useLocation();
   const but = params.getAll("but");
 
-  useEffect(() => window.scrollTo(0, 0), [name]);
+  // A block body on purpose: newer Chrome returns a Promise from scrollTo, and an effect that
+  // returns it hands React a "cleanup" it cannot call, which blanked the page on Back.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [name]);
 
   const detail = useApi((s) => api.pokemon(name, undefined, s), name);
   const related = useApi((s) => api.related(name, but, undefined, s), `${name}|${but.join(",")}`);
