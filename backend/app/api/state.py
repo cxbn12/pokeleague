@@ -64,7 +64,7 @@ class Seasons:
             s = self.get(season_id)
         except ConfigError as e:
             return {"id": season_id, "error": str(e)}
-        return {"id": season_id, "season": s.season, "rules_hash": s.rules_hash, **s.model_dump(mode="json")}
+        return {"id": season_id, "season": s.season, "rules_hash": s.rules_hash, "rules": s.model_dump(mode="json")}
 
 
 class AppState:

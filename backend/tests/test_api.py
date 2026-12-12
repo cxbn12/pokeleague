@@ -90,6 +90,17 @@ def test_related_like_garchomp_but_faster(client):
     assert client.get("/api/pokemon/garchomp/related", params={"but": "taller"}).status_code == 422
 
 
+def test_default_set_is_legal_for_the_slot(client):
+    st = client.app.state.pl
+    for name in ("garchomp", "dugtrio", "pawmot"):
+        d = client.get(f"/api/pokemon/{name}/default-set").json()
+        mon = st.dex.mon(name)
+        assert d["ability"] in mon.abilities and 1 <= len(d["moves"]) <= 4
+        assert set(d["moves"]) <= st.dex.learnable(mon, st.seasons.get("s1").learnset)
+    nod = client.get("/api/pokemon/garchomp/default-set", params={"season": "s2-nodragon"}).json()
+    assert "earthquake" not in nod["moves"]          # banned move in that season
+
+
 # ---------------------------------------------------------------- rules
 def test_validate_matches_the_validator(client):
     st = client.app.state.pl
@@ -227,3 +238,15 @@ def test_full_queue_returns_429():
         with pytest.raises(Busy):              # overall backlog limit
             runs.submit("third", [], season, [], "holdout", 10, "v")
         assert c.get("/api/health").json()["league_runs"]["queued"] == 2
+
+
+def test_committed_openapi_schema_is_current():
+    """frontend/openapi.json feeds the generated TypeScript types; regenerate it when routes change."""
+    from scripts.export_openapi import DEFAULT_OUT, schema_text
+    assert DEFAULT_OUT.exists(), "run: python -m scripts.export_openapi"
+    assert DEFAULT_OUT.read_text() == schema_text(), "stale: run python -m scripts.export_openapi && npm run gen:api"
+
+
+def test_stats_use_the_def_key(client):
+    p = client.get("/api/pokemon/garchomp").json()
+    assert set(p["stats"]) == {"hp", "atk", "def", "spa", "spd", "spe"}

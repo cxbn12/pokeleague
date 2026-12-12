@@ -17,4 +17,5 @@ COPY opponents /repo/opponents
 COPY season1-team.json /repo/
 
 EXPOSE 8000
-CMD ["python", "-m", "scripts.bench_season", "--help"]
+# the API; the benchmark passes its own command (docker run ... python -m scripts.bench_season)
+CMD ["uvicorn", "app.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

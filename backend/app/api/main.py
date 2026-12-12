@@ -32,11 +32,14 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, ValidationError
 
 from app import db
+from app.api.schemas import (DefaultSet, Health, RecommendResponse, PokemonDetail, RelatedResponse, SearchResponse, SeasonInfo,
+                             SeasonsResponse, ValidateResponse)
 from app.api.state import AppState
 from app.battle.abilities import simulated
 from app.battle.engine import ENGINE_VERSION, simulate
 from app.battle.explain import summarize
 from app.jobs import Busy, LeagueRuns
+from app.recommender.candidates import pick_ability, pick_moves, usable_attacks
 from app.recommender.deadline import DEFAULT_TOTAL_S, Deadline
 from app.recommender.search import recommend
 from app.rules.config import ConfigError, Season
@@ -117,7 +120,7 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
         return mon
 
     # ------------------------------------------------------------ ops
-    @app.get("/api/health")
+    @app.get("/api/health", response_model=Health)
     def health(request: Request):
         s = st(request)
         return {"status": "ok", "engine_version": ENGINE_VERSION, "snapshot_version": s.snapshot_version,
@@ -125,11 +128,11 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
                 "league_runs": request.app.state.runs.counts()}
 
     # ------------------------------------------------------------ browse
-    @app.get("/api/types")
+    @app.get("/api/types", response_model=list[str])
     def types(request: Request):
         return sorted(t for t in st(request).dex.type_chart if t not in ("stellar", "unknown", "shadow"))
 
-    @app.get("/api/pokemon")
+    @app.get("/api/pokemon", response_model=SearchResponse)
     def search(request: Request,
                q: str = "",
                type: Annotated[list[str], Query(description="one or two types; all must match")] = [],  # noqa: A002, B006
@@ -150,13 +153,25 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
                                limit=limit, offset=offset)
         return {"season_id": sid, **out}
 
-    @app.get("/api/pokemon/{name}")
+    @app.get("/api/pokemon/{name}", response_model=PokemonDetail)
     def detail(name: str, request: Request, season: str | None = None):
         s = st(request)
         sid, rules = season_or_error(s, season)
         return {"season_id": sid, **s.catalog.detail(mon_or_404(s, name), rules)}
 
-    @app.get("/api/pokemon/{name}/related")
+    @app.get("/api/pokemon/{name}/default-set", response_model=DefaultSet)
+    def default_set(name: str, request: Request, season: str | None = None):
+        """Ability and moves for a new team slot: the recommender's picks (best STAB and coverage
+        moves, an ability our engine handles), falling back to the first ability when every
+        ability is banned or harmful, so the validator can then explain what is wrong."""
+        s = st(request)
+        sid, rules = season_or_error(s, season)
+        mon = mon_or_404(s, name)
+        ability = pick_ability(mon, rules) or (mon.ability_order[0] if mon.ability_order else "")
+        moves = pick_moves(mon, usable_attacks(mon, rules, s.dex), rules.team.max_moves)
+        return {"season_id": sid, "pokemon": mon.name, "ability": ability, "moves": list(moves)}
+
+    @app.get("/api/pokemon/{name}/related", response_model=RelatedResponse)
     def related(name: str, request: Request,
                 but: Annotated[list[str], Query(description=f"any of: {', '.join(MODIFIERS)}")] = [],  # noqa: B006
                 season: str | None = None,
@@ -171,18 +186,18 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
         return {"season_id": sid, "source": mon.name, "but": but, "items": items}
 
     # ------------------------------------------------------------ rules
-    @app.get("/api/seasons")
+    @app.get("/api/seasons", response_model=SeasonsResponse)
     def seasons(request: Request):
         s = st(request)
         return {"current": s.current_season, "seasons": [s.seasons.describe(i) for i in s.seasons.ids()]}
 
-    @app.get("/api/seasons/{season_id}")
+    @app.get("/api/seasons/{season_id}", response_model=SeasonInfo)
     def season_detail(season_id: str, request: Request):
         s = st(request)
         season_or_error(s, season_id)
         return s.seasons.describe(season_id.lower())
 
-    @app.post("/api/teams/validate")
+    @app.post("/api/teams/validate", response_model=ValidateResponse)
     def validate_team(body: ValidateRequest, request: Request):
         s = st(request)
         sid, rules = team_season(s, body.team, body.season_id)
@@ -207,7 +222,7 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
                 "team": team.model_dump(mode="json"), "validation": check.model_dump(), "timings": {},
                 "evaluation": None, "evals": 0, "battles": 0, "accepted": []}
 
-    @app.post("/api/recommend")
+    @app.post("/api/recommend", response_model=RecommendResponse)
     def recommend_team(body: RecommendRequest, request: Request):
         s = st(request)
         sid, rules = season_or_error(s, body.season_id)

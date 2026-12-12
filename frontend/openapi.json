@@ -1,0 +1,2194 @@
+{
+ "components": {
+  "schemas": {
+   "AbilityInfo": {
+    "properties": {
+     "banned": {
+      "title": "Banned",
+      "type": "boolean"
+     },
+     "hidden": {
+      "title": "Hidden",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "hidden",
+     "banned"
+    ],
+    "title": "AbilityInfo",
+    "type": "object"
+   },
+   "Bans": {
+    "additionalProperties": false,
+    "properties": {
+     "abilities": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Abilities",
+      "type": "array"
+     },
+     "categories": {
+      "default": [],
+      "items": {
+       "enum": [
+        "legendary",
+        "mythical",
+        "paradox",
+        "ultra_beast"
+       ],
+       "type": "string"
+      },
+      "title": "Categories",
+      "type": "array"
+     },
+     "moves": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Moves",
+      "type": "array"
+     },
+     "pokemon": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Pokemon",
+      "type": "array"
+     },
+     "types": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Types",
+      "type": "array"
+     }
+    },
+    "title": "Bans",
+    "type": "object"
+   },
+   "BattleFormat": {
+    "additionalProperties": false,
+    "properties": {
+     "evs": {
+      "default": 0,
+      "maximum": 252.0,
+      "minimum": 0.0,
+      "title": "Evs",
+      "type": "integer"
+     },
+     "ivs": {
+      "default": 31,
+      "maximum": 31.0,
+      "minimum": 0.0,
+      "title": "Ivs",
+      "type": "integer"
+     },
+     "level": {
+      "default": 50,
+      "maximum": 100.0,
+      "minimum": 1.0,
+      "title": "Level",
+      "type": "integer"
+     },
+     "nature": {
+      "const": "neutral",
+      "default": "neutral",
+      "title": "Nature",
+      "type": "string"
+     }
+    },
+    "title": "BattleFormat",
+    "type": "object"
+   },
+   "BattleRequest": {
+    "properties": {
+     "opponent": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/OpponentTeam"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "or a custom opponent (any Pokémon)"
+     },
+     "opponent_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "from GET /api/opponents",
+      "title": "Opponent Id"
+     },
+     "season_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Season Id"
+     },
+     "seed": {
+      "default": 7,
+      "title": "Seed",
+      "type": "integer"
+     },
+     "team": {
+      "$ref": "#/components/schemas/Team"
+     }
+    },
+    "required": [
+     "team"
+    ],
+    "title": "BattleRequest",
+    "type": "object"
+   },
+   "BstCap": {
+    "additionalProperties": false,
+    "properties": {
+     "gt": {
+      "minimum": 0.0,
+      "title": "Gt",
+      "type": "integer"
+     },
+     "max": {
+      "minimum": 0.0,
+      "title": "Max",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "gt",
+     "max"
+    ],
+    "title": "BstCap",
+    "type": "object"
+   },
+   "BstRange": {
+    "additionalProperties": false,
+    "properties": {
+     "max": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max"
+     },
+     "min": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Min"
+     }
+    },
+    "title": "BstRange",
+    "type": "object"
+   },
+   "CapCount": {
+    "properties": {
+     "count": {
+      "title": "Count",
+      "type": "integer"
+     },
+     "gt": {
+      "title": "Gt",
+      "type": "integer"
+     },
+     "max": {
+      "title": "Max",
+      "type": "integer"
+     },
+     "members": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Members",
+      "type": "array"
+     },
+     "ok": {
+      "title": "Ok",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "gt",
+     "max",
+     "count",
+     "members",
+     "ok"
+    ],
+    "title": "CapCount",
+    "type": "object"
+   },
+   "DefaultSet": {
+    "description": "A starting ability and moves for a team slot, chosen the way the recommender chooses them.",
+    "properties": {
+     "ability": {
+      "title": "Ability",
+      "type": "string"
+     },
+     "moves": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Moves",
+      "type": "array"
+     },
+     "pokemon": {
+      "title": "Pokemon",
+      "type": "string"
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "season_id",
+     "pokemon",
+     "ability",
+     "moves"
+    ],
+    "title": "DefaultSet",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "Health": {
+    "properties": {
+     "current_season": {
+      "title": "Current Season",
+      "type": "string"
+     },
+     "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+     },
+     "league_runs": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "League Runs",
+      "type": "object"
+     },
+     "seasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Seasons",
+      "type": "array"
+     },
+     "snapshot_version": {
+      "title": "Snapshot Version",
+      "type": "string"
+     },
+     "status": {
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status",
+     "engine_version",
+     "snapshot_version",
+     "current_season",
+     "seasons",
+     "league_runs"
+    ],
+    "title": "Health",
+    "type": "object"
+   },
+   "LeagueRunRequest": {
+    "properties": {
+     "games": {
+      "default": 50,
+      "maximum": 200.0,
+      "minimum": 1.0,
+      "title": "Games",
+      "type": "integer"
+     },
+     "pool": {
+      "default": "holdout",
+      "enum": [
+       "holdout",
+       "optimization",
+       "sample"
+      ],
+      "title": "Pool",
+      "type": "string"
+     },
+     "season_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Season Id"
+     },
+     "team": {
+      "$ref": "#/components/schemas/Team"
+     }
+    },
+    "required": [
+     "team"
+    ],
+    "title": "LeagueRunRequest",
+    "type": "object"
+   },
+   "LearnsetRules": {
+    "additionalProperties": false,
+    "properties": {
+     "policy": {
+      "default": "strict",
+      "enum": [
+       "strict",
+       "fallback"
+      ],
+      "title": "Policy",
+      "type": "string"
+     },
+     "version_group": {
+      "default": "scarlet-violet",
+      "title": "Version Group",
+      "type": "string"
+     }
+    },
+    "title": "LearnsetRules",
+    "type": "object"
+   },
+   "Limits": {
+    "additionalProperties": false,
+    "properties": {
+     "bst_caps": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/BstCap"
+      },
+      "title": "Bst Caps",
+      "type": "array"
+     },
+     "max_per_type": {
+      "anyOf": [
+       {
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Per Type"
+     },
+     "member_bst": {
+      "$ref": "#/components/schemas/BstRange",
+      "default": {}
+     },
+     "total_bst_max": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Total Bst Max"
+     }
+    },
+    "title": "Limits",
+    "type": "object"
+   },
+   "MoveInfo": {
+    "properties": {
+     "accuracy": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Accuracy"
+     },
+     "banned": {
+      "title": "Banned",
+      "type": "boolean"
+     },
+     "damage_class": {
+      "title": "Damage Class",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "power": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Power"
+     },
+     "priority": {
+      "title": "Priority",
+      "type": "integer"
+     },
+     "type": {
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "type",
+     "power",
+     "accuracy",
+     "priority",
+     "damage_class",
+     "banned"
+    ],
+    "title": "MoveInfo",
+    "type": "object"
+   },
+   "OpponentTeam": {
+    "properties": {
+     "name": {
+      "default": "custom",
+      "title": "Name",
+      "type": "string"
+     },
+     "team": {
+      "items": {
+       "$ref": "#/components/schemas/TeamMember"
+      },
+      "title": "Team",
+      "type": "array"
+     }
+    },
+    "required": [
+     "team"
+    ],
+    "title": "OpponentTeam",
+    "type": "object"
+   },
+   "PokemonDetail": {
+    "properties": {
+     "abilities": {
+      "items": {
+       "$ref": "#/components/schemas/AbilityInfo"
+      },
+      "title": "Abilities",
+      "type": "array"
+     },
+     "bst": {
+      "title": "Bst",
+      "type": "integer"
+     },
+     "eligible": {
+      "title": "Eligible",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "ineligible_reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Ineligible Reasons",
+      "type": "array"
+     },
+     "is_default": {
+      "title": "Is Default",
+      "type": "boolean"
+     },
+     "learnset_version": {
+      "title": "Learnset Version",
+      "type": "string"
+     },
+     "moves": {
+      "items": {
+       "$ref": "#/components/schemas/MoveInfo"
+      },
+      "title": "Moves",
+      "type": "array"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "other_forms": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Other Forms",
+      "type": "array"
+     },
+     "resistances": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Resistances",
+      "type": "object"
+     },
+     "season": {
+      "title": "Season",
+      "type": "string"
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     },
+     "species": {
+      "title": "Species",
+      "type": "string"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/Stats"
+     },
+     "types": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Types",
+      "type": "array"
+     },
+     "weaknesses": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Weaknesses",
+      "type": "object"
+     }
+    },
+    "required": [
+     "name",
+     "id",
+     "species",
+     "is_default",
+     "types",
+     "stats",
+     "bst",
+     "eligible",
+     "ineligible_reasons",
+     "season_id",
+     "season",
+     "abilities",
+     "learnset_version",
+     "moves",
+     "weaknesses",
+     "resistances",
+     "other_forms"
+    ],
+    "title": "PokemonDetail",
+    "type": "object"
+   },
+   "PokemonSummary": {
+    "properties": {
+     "bst": {
+      "title": "Bst",
+      "type": "integer"
+     },
+     "eligible": {
+      "title": "Eligible",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "ineligible_reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Ineligible Reasons",
+      "type": "array"
+     },
+     "is_default": {
+      "title": "Is Default",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "species": {
+      "title": "Species",
+      "type": "string"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/Stats"
+     },
+     "types": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Types",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "id",
+     "species",
+     "is_default",
+     "types",
+     "stats",
+     "bst",
+     "eligible",
+     "ineligible_reasons"
+    ],
+    "title": "PokemonSummary",
+    "type": "object"
+   },
+   "RecommendEvaluation": {
+    "properties": {
+     "fitness": {
+      "title": "Fitness",
+      "type": "number"
+     },
+     "games": {
+      "title": "Games",
+      "type": "integer"
+     },
+     "per_opponent": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "title": "Per Opponent",
+      "type": "object"
+     },
+     "start_fitness": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Start Fitness"
+     },
+     "win_rate": {
+      "title": "Win Rate",
+      "type": "number"
+     }
+    },
+    "required": [
+     "win_rate",
+     "fitness",
+     "games",
+     "start_fitness",
+     "per_opponent"
+    ],
+    "title": "RecommendEvaluation",
+    "type": "object"
+   },
+   "RecommendRequest": {
+    "properties": {
+     "budget_s": {
+      "default": 20.0,
+      "exclusiveMinimum": 0.0,
+      "maximum": 110.0,
+      "title": "Budget S",
+      "type": "number"
+     },
+     "fresh": {
+      "default": false,
+      "description": "skip the precomputed export and the cache",
+      "title": "Fresh",
+      "type": "boolean"
+     },
+     "max_evals": {
+      "anyOf": [
+       {
+        "minimum": 1.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Evals"
+     },
+     "season_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Season Id"
+     },
+     "seed": {
+      "default": 0,
+      "title": "Seed",
+      "type": "integer"
+     }
+    },
+    "title": "RecommendRequest",
+    "type": "object"
+   },
+   "RecommendResponse": {
+    "properties": {
+     "accepted": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Accepted",
+      "type": "array"
+     },
+     "battles": {
+      "title": "Battles",
+      "type": "integer"
+     },
+     "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+     },
+     "evals": {
+      "title": "Evals",
+      "type": "integer"
+     },
+     "evaluation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/RecommendEvaluation"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "method": {
+      "title": "Method",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "rules_hash": {
+      "title": "Rules Hash",
+      "type": "string"
+     },
+     "runtime_s": {
+      "title": "Runtime S",
+      "type": "number"
+     },
+     "season": {
+      "title": "Season",
+      "type": "string"
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     },
+     "snapshot_version": {
+      "title": "Snapshot Version",
+      "type": "string"
+     },
+     "source": {
+      "enum": [
+       "precomputed",
+       "cache",
+       "search"
+      ],
+      "title": "Source",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "ok",
+       "infeasible",
+       "timeout_no_legal_team"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "team": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Team"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "timings": {
+      "additionalProperties": true,
+      "title": "Timings",
+      "type": "object"
+     },
+     "validation": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/ValidationResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "status",
+     "source",
+     "season_id",
+     "season",
+     "rules_hash",
+     "engine_version",
+     "snapshot_version",
+     "method",
+     "reason",
+     "team",
+     "validation",
+     "timings",
+     "evaluation",
+     "evals",
+     "battles",
+     "accepted",
+     "runtime_s"
+    ],
+    "title": "RecommendResponse",
+    "type": "object"
+   },
+   "RelatedPokemon": {
+    "properties": {
+     "bst": {
+      "title": "Bst",
+      "type": "integer"
+     },
+     "eligible": {
+      "title": "Eligible",
+      "type": "boolean"
+     },
+     "id": {
+      "title": "Id",
+      "type": "integer"
+     },
+     "ineligible_reasons": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Ineligible Reasons",
+      "type": "array"
+     },
+     "is_default": {
+      "title": "Is Default",
+      "type": "boolean"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "reason": {
+      "title": "Reason",
+      "type": "string"
+     },
+     "score": {
+      "title": "Score",
+      "type": "number"
+     },
+     "species": {
+      "title": "Species",
+      "type": "string"
+     },
+     "stat_similarity": {
+      "title": "Stat Similarity",
+      "type": "number"
+     },
+     "stats": {
+      "$ref": "#/components/schemas/Stats"
+     },
+     "type_similarity": {
+      "title": "Type Similarity",
+      "type": "number"
+     },
+     "types": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Types",
+      "type": "array"
+     }
+    },
+    "required": [
+     "name",
+     "id",
+     "species",
+     "is_default",
+     "types",
+     "stats",
+     "bst",
+     "eligible",
+     "ineligible_reasons",
+     "score",
+     "type_similarity",
+     "stat_similarity",
+     "reason"
+    ],
+    "title": "RelatedPokemon",
+    "type": "object"
+   },
+   "RelatedResponse": {
+    "properties": {
+     "but": {
+      "items": {
+       "type": "string"
+      },
+      "title": "But",
+      "type": "array"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/RelatedPokemon"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     },
+     "source": {
+      "title": "Source",
+      "type": "string"
+     }
+    },
+    "required": [
+     "season_id",
+     "source",
+     "but",
+     "items"
+    ],
+    "title": "RelatedResponse",
+    "type": "object"
+   },
+   "SearchResponse": {
+    "properties": {
+     "items": {
+      "items": {
+       "$ref": "#/components/schemas/PokemonSummary"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "limit": {
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "title": "Offset",
+      "type": "integer"
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     },
+     "total": {
+      "title": "Total",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "season_id",
+     "total",
+     "offset",
+     "limit",
+     "items"
+    ],
+    "title": "SearchResponse",
+    "type": "object"
+   },
+   "Season": {
+    "additionalProperties": false,
+    "properties": {
+     "bans": {
+      "$ref": "#/components/schemas/Bans"
+     },
+     "format": {
+      "$ref": "#/components/schemas/BattleFormat",
+      "default": {
+       "evs": 0,
+       "ivs": 31,
+       "level": 50,
+       "nature": "neutral"
+      }
+     },
+     "learnset": {
+      "$ref": "#/components/schemas/LearnsetRules",
+      "default": {
+       "policy": "strict",
+       "version_group": "scarlet-violet"
+      }
+     },
+     "limits": {
+      "$ref": "#/components/schemas/Limits"
+     },
+     "season": {
+      "title": "Season",
+      "type": "string"
+     },
+     "team": {
+      "$ref": "#/components/schemas/TeamRules",
+      "default": {
+       "default_form_only": true,
+       "max_moves": 4,
+       "min_damaging_moves": 1,
+       "size": 6
+      }
+     }
+    },
+    "required": [
+     "season",
+     "bans",
+     "limits"
+    ],
+    "title": "Season",
+    "type": "object"
+   },
+   "SeasonInfo": {
+    "description": "A season file (id = file stem); `error` instead of the rules when the file is invalid.",
+    "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "rules": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Season"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "rules_hash": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rules Hash"
+     },
+     "season": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Season"
+     }
+    },
+    "required": [
+     "id"
+    ],
+    "title": "SeasonInfo",
+    "type": "object"
+   },
+   "SeasonsResponse": {
+    "properties": {
+     "current": {
+      "title": "Current",
+      "type": "string"
+     },
+     "seasons": {
+      "items": {
+       "$ref": "#/components/schemas/SeasonInfo"
+      },
+      "title": "Seasons",
+      "type": "array"
+     }
+    },
+    "required": [
+     "current",
+     "seasons"
+    ],
+    "title": "SeasonsResponse",
+    "type": "object"
+   },
+   "Stats": {
+    "properties": {
+     "atk": {
+      "title": "Atk",
+      "type": "integer"
+     },
+     "def": {
+      "title": "Def",
+      "type": "integer"
+     },
+     "hp": {
+      "title": "Hp",
+      "type": "integer"
+     },
+     "spa": {
+      "title": "Spa",
+      "type": "integer"
+     },
+     "spd": {
+      "title": "Spd",
+      "type": "integer"
+     },
+     "spe": {
+      "title": "Spe",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "hp",
+     "atk",
+     "def",
+     "spa",
+     "spd",
+     "spe"
+    ],
+    "title": "Stats",
+    "type": "object"
+   },
+   "Team": {
+    "additionalProperties": false,
+    "description": "The submission format from the brief: {\"season\": \"S1\", \"team\": [{slot, pokemon, ability, moves}]}",
+    "properties": {
+     "season": {
+      "title": "Season",
+      "type": "string"
+     },
+     "team": {
+      "items": {
+       "$ref": "#/components/schemas/TeamMember"
+      },
+      "title": "Team",
+      "type": "array"
+     }
+    },
+    "required": [
+     "season",
+     "team"
+    ],
+    "title": "Team",
+    "type": "object"
+   },
+   "TeamMember": {
+    "additionalProperties": false,
+    "properties": {
+     "ability": {
+      "title": "Ability",
+      "type": "string"
+     },
+     "moves": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Moves",
+      "type": "array"
+     },
+     "pokemon": {
+      "title": "Pokemon",
+      "type": "string"
+     },
+     "slot": {
+      "title": "Slot",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "slot",
+     "pokemon",
+     "ability"
+    ],
+    "title": "TeamMember",
+    "type": "object"
+   },
+   "TeamRules": {
+    "additionalProperties": false,
+    "properties": {
+     "default_form_only": {
+      "default": true,
+      "title": "Default Form Only",
+      "type": "boolean"
+     },
+     "max_moves": {
+      "default": 4,
+      "maximum": 4.0,
+      "minimum": 1.0,
+      "title": "Max Moves",
+      "type": "integer"
+     },
+     "min_damaging_moves": {
+      "default": 1,
+      "maximum": 4.0,
+      "minimum": 0.0,
+      "title": "Min Damaging Moves",
+      "type": "integer"
+     },
+     "size": {
+      "default": 6,
+      "maximum": 6.0,
+      "minimum": 1.0,
+      "title": "Size",
+      "type": "integer"
+     }
+    },
+    "title": "TeamRules",
+    "type": "object"
+   },
+   "ValidateRequest": {
+    "properties": {
+     "season_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "season file id (default: from team.season)",
+      "title": "Season Id"
+     },
+     "team": {
+      "$ref": "#/components/schemas/Team"
+     }
+    },
+    "required": [
+     "team"
+    ],
+    "title": "ValidateRequest",
+    "type": "object"
+   },
+   "ValidateResponse": {
+    "properties": {
+     "cap_counts": {
+      "items": {
+       "$ref": "#/components/schemas/CapCount"
+      },
+      "title": "Cap Counts",
+      "type": "array"
+     },
+     "legal": {
+      "title": "Legal",
+      "type": "boolean"
+     },
+     "rules_hash": {
+      "title": "Rules Hash",
+      "type": "string"
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     },
+     "violations": {
+      "items": {
+       "$ref": "#/components/schemas/Violation"
+      },
+      "title": "Violations",
+      "type": "array"
+     }
+    },
+    "required": [
+     "season_id",
+     "rules_hash",
+     "legal",
+     "violations",
+     "cap_counts"
+    ],
+    "title": "ValidateResponse",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   },
+   "ValidationResult": {
+    "properties": {
+     "cap_counts": {
+      "items": {
+       "$ref": "#/components/schemas/CapCount"
+      },
+      "title": "Cap Counts",
+      "type": "array"
+     },
+     "legal": {
+      "title": "Legal",
+      "type": "boolean"
+     },
+     "violations": {
+      "items": {
+       "$ref": "#/components/schemas/Violation"
+      },
+      "title": "Violations",
+      "type": "array"
+     }
+    },
+    "required": [
+     "legal",
+     "violations",
+     "cap_counts"
+    ],
+    "title": "ValidationResult",
+    "type": "object"
+   },
+   "Violation": {
+    "properties": {
+     "code": {
+      "title": "Code",
+      "type": "string"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "slot": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slot"
+     }
+    },
+    "required": [
+     "code",
+     "slot",
+     "message"
+    ],
+    "title": "Violation",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "PokéLeague API",
+  "version": "0.4.0"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/battles": {
+   "post": {
+    "operationId": "battle_api_battles_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BattleRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Battle"
+   }
+  },
+  "/api/health": {
+   "get": {
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/api/league-runs": {
+   "post": {
+    "operationId": "start_league_run_api_league_runs_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LeagueRunRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Start League Run"
+   }
+  },
+  "/api/league-runs/{job_id}": {
+   "get": {
+    "operationId": "league_run_api_league_runs__job_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "job_id",
+      "required": true,
+      "schema": {
+       "title": "Job Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "League Run"
+   }
+  },
+  "/api/opponents": {
+   "get": {
+    "operationId": "opponents_api_opponents_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Opponents"
+   }
+  },
+  "/api/pokemon": {
+   "get": {
+    "operationId": "search_api_pokemon_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Q",
+       "type": "string"
+      }
+     },
+     {
+      "description": "one or two types; all must match",
+      "in": "query",
+      "name": "type",
+      "required": false,
+      "schema": {
+       "default": [],
+       "description": "one or two types; all must match",
+       "items": {
+        "type": "string"
+       },
+       "title": "Type",
+       "type": "array"
+      }
+     },
+     {
+      "in": "query",
+      "name": "min_speed",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Speed"
+      }
+     },
+     {
+      "in": "query",
+      "name": "bst_min",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Bst Min"
+      }
+     },
+     {
+      "in": "query",
+      "name": "bst_max",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Bst Max"
+      }
+     },
+     {
+      "in": "query",
+      "name": "season",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     },
+     {
+      "description": "true: only Pokémon eligible this season",
+      "in": "query",
+      "name": "eligible",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "true: only Pokémon eligible this season",
+       "title": "Eligible"
+      }
+     },
+     {
+      "in": "query",
+      "name": "move",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Move"
+      }
+     },
+     {
+      "in": "query",
+      "name": "ability",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Ability"
+      }
+     },
+     {
+      "description": "include non-default forms",
+      "in": "query",
+      "name": "forms",
+      "required": false,
+      "schema": {
+       "default": false,
+       "description": "include non-default forms",
+       "title": "Forms",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "relevance",
+       "enum": [
+        "relevance",
+        "name",
+        "bst",
+        "speed"
+       ],
+       "title": "Sort",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 200,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SearchResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Search"
+   }
+  },
+  "/api/pokemon/{name}": {
+   "get": {
+    "operationId": "detail_api_pokemon__name__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "season",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PokemonDetail"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Detail"
+   }
+  },
+  "/api/pokemon/{name}/default-set": {
+   "get": {
+    "description": "Ability and moves for a new team slot: the recommender's picks (best STAB and coverage\nmoves, an ability our engine handles), falling back to the first ability when every\nability is banned or harmful, so the validator can then explain what is wrong.",
+    "operationId": "default_set_api_pokemon__name__default_set_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "season",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DefaultSet"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Default Set"
+   }
+  },
+  "/api/pokemon/{name}/related": {
+   "get": {
+    "operationId": "related_api_pokemon__name__related_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     },
+     {
+      "description": "any of: faster, bulkier, stronger, lower_bst, different_type, eligible",
+      "in": "query",
+      "name": "but",
+      "required": false,
+      "schema": {
+       "default": [],
+       "description": "any of: faster, bulkier, stronger, lower_bst, different_type, eligible",
+       "items": {
+        "type": "string"
+       },
+       "title": "But",
+       "type": "array"
+      }
+     },
+     {
+      "in": "query",
+      "name": "season",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Season"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 10,
+       "maximum": 50,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RelatedResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Related"
+   }
+  },
+  "/api/recommend": {
+   "post": {
+    "operationId": "recommend_team_api_recommend_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecommendRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/RecommendResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Recommend Team"
+   }
+  },
+  "/api/seasons": {
+   "get": {
+    "operationId": "seasons_api_seasons_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeasonsResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Seasons"
+   }
+  },
+  "/api/seasons/{season_id}": {
+   "get": {
+    "operationId": "season_detail_api_seasons__season_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "season_id",
+      "required": true,
+      "schema": {
+       "title": "Season Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SeasonInfo"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Season Detail"
+   }
+  },
+  "/api/teams/validate": {
+   "post": {
+    "operationId": "validate_team_api_teams_validate_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ValidateRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ValidateResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Validate Team"
+   }
+  },
+  "/api/types": {
+   "get": {
+    "operationId": "types_api_types_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "type": "string"
+         },
+         "title": "Response Types Api Types Get",
+         "type": "array"
+        }
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Types"
+   }
+  }
+ }
+}
