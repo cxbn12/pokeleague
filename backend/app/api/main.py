@@ -32,8 +32,9 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, ValidationError
 
 from app import db
-from app.api.schemas import (DefaultSet, Health, RecommendResponse, PokemonDetail, RelatedResponse, SearchResponse, SeasonInfo,
-                             SeasonsResponse, ValidateResponse)
+from app.api.schemas import (BattleResponse, DefaultSet, Health, LeagueRunJob, OpponentInfo, PokemonDetail,
+                             RecommendResponse, RelatedResponse, SearchResponse, SeasonInfo, SeasonsResponse,
+                             ValidateResponse)
 from app.api.state import AppState
 from app.battle.abilities import simulated
 from app.battle.engine import ENGINE_VERSION, simulate
@@ -260,12 +261,12 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
         return {**base, **out, "source": "search"}
 
     # ------------------------------------------------------------ battle
-    @app.get("/api/opponents")
+    @app.get("/api/opponents", response_model=list[OpponentInfo])
     def opponents(request: Request):
         return [{"id": e.id, "pool": e.pool, "name": e.opponent.name, "style": e.opponent.style,
                  "team": e.opponent.team} for e in st(request).opponents.values()]
 
-    @app.post("/api/battles")
+    @app.post("/api/battles", response_model=BattleResponse)
     def battle(body: BattleRequest, request: Request):
         s = st(request)
         sid, rules = team_season(s, body.team, body.season_id)
@@ -295,7 +296,7 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
                 "validation": check.model_dump(), "abilities_not_simulated": ignored, **result.to_dict()}
 
     # ------------------------------------------------------------ league runs
-    @app.post("/api/league-runs", status_code=202)
+    @app.post("/api/league-runs", status_code=202, response_model=LeagueRunJob)
     def start_league_run(body: LeagueRunRequest, request: Request):
         s = st(request)
         sid, rules = team_season(s, body.team, body.season_id)
@@ -317,7 +318,7 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
             raise HTTPException(429, str(e)) from None
         return runs.to_dict(job)
 
-    @app.get("/api/league-runs/{job_id}")
+    @app.get("/api/league-runs/{job_id}", response_model=LeagueRunJob)
     def league_run(job_id: str, request: Request):
         runs: LeagueRuns = request.app.state.runs
         job = runs.get(job_id)

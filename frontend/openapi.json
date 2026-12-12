@@ -77,6 +77,139 @@
     "title": "Bans",
     "type": "object"
    },
+   "BattleEvent": {
+    "description": "One engine event (app/battle/events.py); fields that do not apply are left out.",
+    "properties": {
+     "actor": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Actor"
+     },
+     "damage": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Damage"
+     },
+     "detail": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Detail"
+     },
+     "effectiveness": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Effectiveness"
+     },
+     "hp_after": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hp After"
+     },
+     "kind": {
+      "enum": [
+       "SEND_OUT",
+       "MOVE",
+       "MISS",
+       "DAMAGE",
+       "IMMUNE",
+       "STAT",
+       "FAINT",
+       "TURN_CAP",
+       "WIN"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "max_hp": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Max Hp"
+     },
+     "move": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Move"
+     },
+     "side": {
+      "anyOf": [
+       {
+        "enum": [
+         "p1",
+         "p2"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Side"
+     },
+     "target": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Target"
+     },
+     "turn": {
+      "title": "Turn",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "turn",
+     "kind"
+    ],
+    "title": "BattleEvent",
+    "type": "object"
+   },
    "BattleFormat": {
     "additionalProperties": false,
     "properties": {
@@ -109,6 +242,40 @@
      }
     },
     "title": "BattleFormat",
+    "type": "object"
+   },
+   "BattleOpponent": {
+    "properties": {
+     "id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Id"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "team": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Team",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "name",
+     "team"
+    ],
+    "title": "BattleOpponent",
     "type": "object"
    },
    "BattleRequest": {
@@ -160,6 +327,90 @@
      "team"
     ],
     "title": "BattleRequest",
+    "type": "object"
+   },
+   "BattleResponse": {
+    "properties": {
+     "abilities_not_simulated": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Abilities Not Simulated",
+      "type": "array"
+     },
+     "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+     },
+     "events": {
+      "items": {
+       "$ref": "#/components/schemas/BattleEvent"
+      },
+      "title": "Events",
+      "type": "array"
+     },
+     "opponent": {
+      "$ref": "#/components/schemas/BattleOpponent"
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     },
+     "seed": {
+      "title": "Seed",
+      "type": "integer"
+     },
+     "summary": {
+      "items": {
+       "$ref": "#/components/schemas/SummaryLine"
+      },
+      "title": "Summary",
+      "type": "array"
+     },
+     "team_sizes": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "title": "Team Sizes",
+      "type": "object"
+     },
+     "turns": {
+      "title": "Turns",
+      "type": "integer"
+     },
+     "validation": {
+      "$ref": "#/components/schemas/ValidationResult"
+     },
+     "winner": {
+      "anyOf": [
+       {
+        "enum": [
+         "p1",
+         "p2"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Winner"
+     }
+    },
+    "required": [
+     "season_id",
+     "opponent",
+     "validation",
+     "abilities_not_simulated",
+     "winner",
+     "turns",
+     "seed",
+     "engine_version",
+     "team_sizes",
+     "summary",
+     "events"
+    ],
+    "title": "BattleResponse",
     "type": "object"
    },
    "BstCap": {
@@ -339,6 +590,83 @@
     "title": "Health",
     "type": "object"
    },
+   "LeagueRunJob": {
+    "properties": {
+     "cached": {
+      "title": "Cached",
+      "type": "boolean"
+     },
+     "error": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
+     "games": {
+      "title": "Games",
+      "type": "integer"
+     },
+     "job_id": {
+      "title": "Job Id",
+      "type": "string"
+     },
+     "opponents": {
+      "title": "Opponents",
+      "type": "integer"
+     },
+     "pool": {
+      "title": "Pool",
+      "type": "string"
+     },
+     "queued_s": {
+      "title": "Queued S",
+      "type": "number"
+     },
+     "result": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/LeagueRunResult"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "season_id": {
+      "title": "Season Id",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "queued",
+       "running",
+       "done",
+       "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "job_id",
+     "status",
+     "cached",
+     "season_id",
+     "pool",
+     "games",
+     "opponents",
+     "queued_s",
+     "result",
+     "error"
+    ],
+    "title": "LeagueRunJob",
+    "type": "object"
+   },
    "LeagueRunRequest": {
     "properties": {
      "games": {
@@ -377,6 +705,55 @@
      "team"
     ],
     "title": "LeagueRunRequest",
+    "type": "object"
+   },
+   "LeagueRunResult": {
+    "properties": {
+     "ci95": {
+      "items": {
+       "type": "number"
+      },
+      "title": "Ci95",
+      "type": "array"
+     },
+     "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+     },
+     "games": {
+      "title": "Games",
+      "type": "integer"
+     },
+     "per_opponent": {
+      "items": {
+       "$ref": "#/components/schemas/OpponentRate"
+      },
+      "title": "Per Opponent",
+      "type": "array"
+     },
+     "seed_base": {
+      "title": "Seed Base",
+      "type": "integer"
+     },
+     "win_rate": {
+      "title": "Win Rate",
+      "type": "number"
+     },
+     "worker_s": {
+      "title": "Worker S",
+      "type": "number"
+     }
+    },
+    "required": [
+     "win_rate",
+     "ci95",
+     "games",
+     "per_opponent",
+     "engine_version",
+     "seed_base",
+     "worker_s"
+    ],
+    "title": "LeagueRunResult",
     "type": "object"
    },
    "LearnsetRules": {
@@ -498,6 +875,79 @@
      "banned"
     ],
     "title": "MoveInfo",
+    "type": "object"
+   },
+   "OpponentInfo": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "name": {
+      "title": "Name",
+      "type": "string"
+     },
+     "pool": {
+      "title": "Pool",
+      "type": "string"
+     },
+     "style": {
+      "title": "Style",
+      "type": "string"
+     },
+     "team": {
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Team",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "pool",
+     "name",
+     "style",
+     "team"
+    ],
+    "title": "OpponentInfo",
+    "type": "object"
+   },
+   "OpponentRate": {
+    "properties": {
+     "ci95": {
+      "items": {
+       "type": "number"
+      },
+      "title": "Ci95",
+      "type": "array"
+     },
+     "games": {
+      "title": "Games",
+      "type": "integer"
+     },
+     "opponent": {
+      "title": "Opponent",
+      "type": "string"
+     },
+     "style": {
+      "title": "Style",
+      "type": "string"
+     },
+     "win_rate": {
+      "title": "Win Rate",
+      "type": "number"
+     }
+    },
+    "required": [
+     "win_rate",
+     "ci95",
+     "games",
+     "opponent",
+     "style"
+    ],
+    "title": "OpponentRate",
     "type": "object"
    },
    "OpponentTeam": {
@@ -1219,6 +1669,32 @@
     "title": "Stats",
     "type": "object"
    },
+   "SummaryLine": {
+    "properties": {
+     "kind": {
+      "title": "Kind",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     },
+     "turns": {
+      "items": {
+       "type": "integer"
+      },
+      "title": "Turns",
+      "type": "array"
+     }
+    },
+    "required": [
+     "kind",
+     "text",
+     "turns"
+    ],
+    "title": "SummaryLine",
+    "type": "object"
+   },
    "Team": {
     "additionalProperties": false,
     "description": "The submission format from the brief: {\"season\": \"S1\", \"team\": [{slot, pokemon, ability, moves}]}",
@@ -1493,7 +1969,9 @@
      "200": {
       "content": {
        "application/json": {
-        "schema": {}
+        "schema": {
+         "$ref": "#/components/schemas/BattleResponse"
+        }
        }
       },
       "description": "Successful Response"
@@ -1547,7 +2025,9 @@
      "202": {
       "content": {
        "application/json": {
-        "schema": {}
+        "schema": {
+         "$ref": "#/components/schemas/LeagueRunJob"
+        }
        }
       },
       "description": "Successful Response"
@@ -1584,7 +2064,9 @@
      "200": {
       "content": {
        "application/json": {
-        "schema": {}
+        "schema": {
+         "$ref": "#/components/schemas/LeagueRunJob"
+        }
        }
       },
       "description": "Successful Response"
@@ -1610,7 +2092,13 @@
      "200": {
       "content": {
        "application/json": {
-        "schema": {}
+        "schema": {
+         "items": {
+          "$ref": "#/components/schemas/OpponentInfo"
+         },
+         "title": "Response Opponents Api Opponents Get",
+         "type": "array"
+        }
        }
       },
       "description": "Successful Response"

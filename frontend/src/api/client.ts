@@ -17,6 +17,10 @@ export type Violation = Schemas["Violation"];
 export type CapCount = Schemas["CapCount"];
 
 export type Recommendation = Schemas["RecommendResponse"];
+export type Opponent = Schemas["OpponentInfo"];
+export type BattleResult = Schemas["BattleResponse"];
+export type BattleEvent = Schemas["BattleEvent"];
+export type LeagueRun = Schemas["LeagueRunJob"];
 export type SearchQuery = NonNullable<paths["/api/pokemon"]["get"]["parameters"]["query"]>;
 
 export class ApiError extends Error {
@@ -85,6 +89,20 @@ export const api = {
       body: JSON.stringify({ season_id, budget_s }),
       signal,
     }),
+  opponents: (signal?: AbortSignal) => request<Opponent[]>("/api/opponents", { signal }),
+  battle: (team: Team, season_id: string, opponent_id: string, seed: number, signal?: AbortSignal) =>
+    request<BattleResult>("/api/battles", {
+      method: "POST",
+      body: JSON.stringify({ team, season_id, opponent_id, seed }),
+      signal,
+    }),
+  startLeagueRun: (team: Team, season_id: string, pool: string, games: number) =>
+    request<LeagueRun>("/api/league-runs", {
+      method: "POST",
+      body: JSON.stringify({ team, season_id, pool, games }),
+    }),
+  leagueRun: (job_id: string, signal?: AbortSignal) =>
+    request<LeagueRun>(`/api/league-runs/${encodeURIComponent(job_id)}`, { signal }),
   related: (name: string, but: string[], season?: string, signal?: AbortSignal) =>
     request<RelatedResponse>(
       `/api/pokemon/${encodeURIComponent(name)}/related?${toQueryString({ but, season })}`,

@@ -288,6 +288,37 @@ export interface components {
              */
             types: string[];
         };
+        /**
+         * BattleEvent
+         * @description One engine event (app/battle/events.py); fields that do not apply are left out.
+         */
+        BattleEvent: {
+            /** Actor */
+            actor?: string | null;
+            /** Damage */
+            damage?: number | null;
+            /** Detail */
+            detail?: string | null;
+            /** Effectiveness */
+            effectiveness?: number | null;
+            /** Hp After */
+            hp_after?: number | null;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "SEND_OUT" | "MOVE" | "MISS" | "DAMAGE" | "IMMUNE" | "STAT" | "FAINT" | "TURN_CAP" | "WIN";
+            /** Max Hp */
+            max_hp?: number | null;
+            /** Move */
+            move?: string | null;
+            /** Side */
+            side?: ("p1" | "p2") | null;
+            /** Target */
+            target?: string | null;
+            /** Turn */
+            turn: number;
+        };
         /** BattleFormat */
         BattleFormat: {
             /**
@@ -312,6 +343,17 @@ export interface components {
              */
             nature: "neutral";
         };
+        /** BattleOpponent */
+        BattleOpponent: {
+            /** Id */
+            id: string | null;
+            /** Name */
+            name: string;
+            /** Team */
+            team: {
+                [key: string]: unknown;
+            }[];
+        };
         /** BattleRequest */
         BattleRequest: {
             /** @description or a custom opponent (any Pokémon) */
@@ -329,6 +371,31 @@ export interface components {
              */
             seed: number;
             team: components["schemas"]["Team"];
+        };
+        /** BattleResponse */
+        BattleResponse: {
+            /** Abilities Not Simulated */
+            abilities_not_simulated: string[];
+            /** Engine Version */
+            engine_version: string;
+            /** Events */
+            events: components["schemas"]["BattleEvent"][];
+            opponent: components["schemas"]["BattleOpponent"];
+            /** Season Id */
+            season_id: string;
+            /** Seed */
+            seed: number;
+            /** Summary */
+            summary: components["schemas"]["SummaryLine"][];
+            /** Team Sizes */
+            team_sizes: {
+                [key: string]: number;
+            };
+            /** Turns */
+            turns: number;
+            validation: components["schemas"]["ValidationResult"];
+            /** Winner */
+            winner: ("p1" | "p2") | null;
         };
         /** BstCap */
         BstCap: {
@@ -393,6 +460,31 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** LeagueRunJob */
+        LeagueRunJob: {
+            /** Cached */
+            cached: boolean;
+            /** Error */
+            error: string | null;
+            /** Games */
+            games: number;
+            /** Job Id */
+            job_id: string;
+            /** Opponents */
+            opponents: number;
+            /** Pool */
+            pool: string;
+            /** Queued S */
+            queued_s: number;
+            result: components["schemas"]["LeagueRunResult"] | null;
+            /** Season Id */
+            season_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "queued" | "running" | "done" | "failed";
+        };
         /** LeagueRunRequest */
         LeagueRunRequest: {
             /**
@@ -409,6 +501,23 @@ export interface components {
             /** Season Id */
             season_id?: string | null;
             team: components["schemas"]["Team"];
+        };
+        /** LeagueRunResult */
+        LeagueRunResult: {
+            /** Ci95 */
+            ci95: number[];
+            /** Engine Version */
+            engine_version: string;
+            /** Games */
+            games: number;
+            /** Per Opponent */
+            per_opponent: components["schemas"]["OpponentRate"][];
+            /** Seed Base */
+            seed_base: number;
+            /** Win Rate */
+            win_rate: number;
+            /** Worker S */
+            worker_s: number;
         };
         /** LearnsetRules */
         LearnsetRules: {
@@ -454,6 +563,34 @@ export interface components {
             priority: number;
             /** Type */
             type: string;
+        };
+        /** OpponentInfo */
+        OpponentInfo: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Pool */
+            pool: string;
+            /** Style */
+            style: string;
+            /** Team */
+            team: {
+                [key: string]: unknown;
+            }[];
+        };
+        /** OpponentRate */
+        OpponentRate: {
+            /** Ci95 */
+            ci95: number[];
+            /** Games */
+            games: number;
+            /** Opponent */
+            opponent: string;
+            /** Style */
+            style: string;
+            /** Win Rate */
+            win_rate: number;
         };
         /** OpponentTeam */
         OpponentTeam: {
@@ -728,6 +865,15 @@ export interface components {
             /** Spe */
             spe: number;
         };
+        /** SummaryLine */
+        SummaryLine: {
+            /** Kind */
+            kind: string;
+            /** Text */
+            text: string;
+            /** Turns */
+            turns: number[];
+        };
         /**
          * Team
          * @description The submission format from the brief: {"season": "S1", "team": [{slot, pokemon, ability, moves}]}
@@ -853,7 +999,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["BattleResponse"];
                 };
             };
             /** @description Validation Error */
@@ -906,7 +1052,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["LeagueRunJob"];
                 };
             };
             /** @description Validation Error */
@@ -937,7 +1083,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["LeagueRunJob"];
                 };
             };
             /** @description Validation Error */
@@ -966,7 +1112,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["OpponentInfo"][];
                 };
             };
         };

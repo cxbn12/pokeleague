@@ -147,3 +147,83 @@ class RecommendResponse(BaseModel):
     battles: int
     accepted: list[dict]
     runtime_s: float
+
+
+class OpponentInfo(BaseModel):
+    id: str            # "<pool>/<name>", for POST /api/battles
+    pool: str
+    name: str
+    style: str
+    team: list[dict]
+
+
+class BattleEvent(BaseModel):
+    """One engine event (app/battle/events.py); fields that do not apply are left out."""
+    turn: int
+    kind: Literal["SEND_OUT", "MOVE", "MISS", "DAMAGE", "IMMUNE", "STAT", "FAINT", "TURN_CAP", "WIN"]
+    side: Literal["p1", "p2"] | None = None
+    actor: str | None = None
+    target: str | None = None
+    move: str | None = None
+    damage: int | None = None
+    hp_after: int | None = None
+    max_hp: int | None = None
+    effectiveness: float | None = None
+    detail: str | None = None
+
+
+class SummaryLine(BaseModel):
+    kind: str
+    text: str
+    turns: list[int]   # the turns the sentence is built from, so the UI can link to them
+
+
+class BattleOpponent(BaseModel):
+    id: str | None
+    name: str
+    team: list[dict]
+
+
+class BattleResponse(BaseModel):
+    season_id: str
+    opponent: BattleOpponent
+    validation: ValidationResult
+    abilities_not_simulated: list[str]
+    winner: Literal["p1", "p2"] | None   # p1 = the trainer; None = draw
+    turns: int
+    seed: int
+    engine_version: str
+    team_sizes: dict[str, int]
+    summary: list[SummaryLine]
+    events: list[BattleEvent]
+
+
+class RateCell(BaseModel):
+    win_rate: float
+    ci95: list[float]
+    games: int
+
+
+class OpponentRate(RateCell):
+    opponent: str
+    style: str
+
+
+class LeagueRunResult(RateCell):
+    per_opponent: list[OpponentRate]
+    engine_version: str
+    seed_base: int
+    worker_s: float
+
+
+class LeagueRunJob(BaseModel):
+    job_id: str
+    status: Literal["queued", "running", "done", "failed"]
+    cached: bool
+    season_id: str
+    pool: str
+    games: int
+    opponents: int
+    queued_s: float
+    result: LeagueRunResult | None
+    error: str | None

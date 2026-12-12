@@ -4,7 +4,8 @@ import { api, type Recommendation, type Team, type Violation } from "../api/clie
 import { useApi, useDebounced } from "../api/useApi";
 import { TypeBadges, prettyName } from "../components/badges";
 import { PokemonPicker } from "../components/PokemonPicker";
-import { TEAM_SIZE, fromTeam, toTeam, useTeam, type Member } from "../team/TeamContext";
+import { TEAM_SIZE, fromTeam, useTeam, type Member } from "../team/TeamContext";
+import { useActiveSeason } from "../team/useActiveSeason";
 
 const BUDGETS = [
   { s: 10, label: "Quick (10 s)" },
@@ -18,11 +19,7 @@ export function exportFileName(seasonLabel: string): string {
 
 export default function TeamPage() {
   const { state, dispatch, putPokemon } = useTeam();
-  const seasons = useApi((s) => api.seasons(s), "seasons");
-  const seasonId = state.seasonId ?? seasons.data?.current ?? "s1";
-  const seasonInfo = seasons.data?.seasons.find((x) => x.id === seasonId);
-  const label = seasonInfo?.season ?? seasonId.toUpperCase();
-  const team = toTeam(state.members, label);
+  const { seasons, seasonId, label, team } = useActiveSeason();
 
   // validate on every change (after a short pause), with the same validator as the export
   const key = useDebounced(JSON.stringify([seasonId, team]), 200);

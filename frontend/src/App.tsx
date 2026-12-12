@@ -3,6 +3,7 @@ import SearchPage from "./pages/SearchPage";
 import PokemonPage from "./pages/PokemonPage";
 import Placeholder from "./pages/Placeholder";
 import TeamPage from "./pages/TeamPage";
+import BattlePage from "./pages/BattlePage";
 
 export default function App() {
   return (
@@ -12,7 +13,7 @@ export default function App() {
           <Route path="/" element={<SearchPage />} />
           <Route path="/pokemon/:name" element={<PokemonPage />} />
           <Route path="/team" element={<TeamPage />} />
-          <Route path="/battle" element={<Placeholder title="Battle" task="4.5" />} />
+          <Route path="/battle" element={<BattlePage />} />
           <Route path="*" element={<Placeholder title="Page not found" />} />
         </Routes>
       </main>
