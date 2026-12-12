@@ -1,0 +1,31 @@
+# docker compose up   ->  app at http://localhost:8080, API docs at http://localhost:8080/docs
+# Only port 8080 is published; nginx (web) serves the app and forwards /api and /docs to the API.
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    expose:
+      - "8000"
+    environment:
+      POKELEAGUE_SEASON: s1          # the "current season" shown by default
+      # trust X-Forwarded-For from the web container (nginx) on the compose network, so the
+      # per-client league-run limit sees real clients; production: only the load balancer
+      FORWARDED_ALLOW_IPS: "*"
+      # season files: the mounted repo folder first, then the copy built into the image
+      POKELEAGUE_SEASONS_DIR: /repo/seasons-live:/repo/seasons
+    volumes:
+      # season rules as configuration: edit or add seasons/*.yaml and the API picks it up on
+      # the next request, with no rebuild or restart. If Docker cannot share this folder (e.g.
+      # a clone outside Colima's shared home folder), the built-in copy is used instead.
+      - ./seasons:/repo/seasons-live:ro
+    restart: unless-stopped
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

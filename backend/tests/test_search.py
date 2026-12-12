@@ -106,3 +106,13 @@ def test_cap_zero_rehearsal_keeps_everyone_at_or_below_550(s1):
     rec = recommend(season, dex, OPPONENTS, Deadline(20), max_evals=20)
     assert rec.status == "ok" and all(c.mon.bst <= 550 for c in rec.members)
     assert validate(rec.team, season, dex).legal
+
+
+def test_export_to_stdout_keeps_stdout_pure_json(capsys):
+    """`--out -` (used from the container): only the team JSON on stdout, progress on stderr."""
+    from scripts import export_team
+    assert export_team.main(["--budget", "0", "--out", "-"]) == 0
+    out, err = capsys.readouterr()
+    team = json.loads(out)
+    assert team["season"] == "S1" and len(team["team"]) == 6
+    assert "legal team via" in err

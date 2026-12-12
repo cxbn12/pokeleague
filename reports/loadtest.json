@@ -1,0 +1,77 @@
+{
+ "base": "http://localhost:8080",
+ "started": "2026-12-12 17:09:40",
+ "note": "not given",
+ "health": {
+  "engine_version": "0.4.0",
+  "snapshot_version": "20261209T143032Z"
+ },
+ "browse": [
+  {
+   "concurrency": 1,
+   "requests": 3145,
+   "errors": 0,
+   "rps": 314.1,
+   "p50_ms": 1.6,
+   "p95_ms": 10.2,
+   "p99_ms": 11.2
+  },
+  {
+   "concurrency": 8,
+   "requests": 4171,
+   "errors": 0,
+   "rps": 416.4,
+   "p50_ms": 17.4,
+   "p95_ms": 37.5,
+   "p99_ms": 47.1
+  },
+  {
+   "concurrency": 32,
+   "requests": 4318,
+   "errors": 0,
+   "rps": 428.6,
+   "p50_ms": 73.8,
+   "p95_ms": 109.4,
+   "p99_ms": 133.3
+  }
+ ],
+ "league_cost": {
+  "games_per_opponent": 100,
+  "battles": 600,
+  "cached": false,
+  "status": "done",
+  "end_to_end_s": 0.63,
+  "worker_s": 0.459,
+  "worker_ms_per_battle": 0.77,
+  "win_rate": 0.2408,
+  "worker_ms_per_battle_all": [
+   0.75,
+   0.78,
+   0.77
+  ]
+ },
+ "mixed": {
+  "trainers": 20,
+  "seconds": 20.0,
+  "browse": {
+   "concurrency": 8,
+   "requests": 4525,
+   "errors": 0,
+   "rps": 250.9,
+   "p50_ms": 28.9,
+   "p95_ms": 65.3,
+   "p99_ms": 80.8
+  },
+  "league_runs": {
+   "accepted": 77,
+   "rejected_429": 237,
+   "failed": 0,
+   "done": 77,
+   "cache_hits": 1
+  },
+  "queued_s_p50": 0.86,
+  "queued_s_max": 1.18,
+  "turnaround_s_p50": 2.36,
+  "turnaround_s_max": 2.92
+ }
+}

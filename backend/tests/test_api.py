@@ -136,6 +136,20 @@ def test_season_file_edits_apply_without_restart(tmp_path):
         assert not r["legal"] and r["violations"][0]["code"] == "BST_CAP"
 
 
+def test_seasons_fall_back_to_a_second_folder(tmp_path, monkeypatch):
+    """Compose mounts the repo's seasons/ over a live folder; if the host folder cannot be
+    mounted it is empty, and the copy in the image must still serve every season."""
+    live, builtin = tmp_path / "live", db.REPO_ROOT / "seasons"
+    live.mkdir()
+    monkeypatch.setenv("POKELEAGUE_SEASONS_DIR", f"{live}{os.pathsep}{builtin}")
+    st = AppState()
+    assert "s1" in st.seasons.ids() and st.seasons.get("s1").season == "S1"
+    (live / "s1.yaml").write_text((builtin / "s1.yaml").read_text().replace("{gt: 550, max: 1}", "{gt: 550, max: 0}"))
+    (live / "s2-live.yaml").write_text((builtin / "s2-cap0.yaml").read_text())
+    assert st.seasons.get("s1").limits.bst_caps[0].max == 0      # the live folder wins
+    assert "s2-live" in st.seasons.ids()
+
+
 # ---------------------------------------------------------------- recommend
 def test_recommend_serves_the_precomputed_export(client):
     r = client.post("/api/recommend", json={}).json()

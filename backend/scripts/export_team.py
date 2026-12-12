@@ -4,6 +4,7 @@
     python -m scripts.export_team --season ../seasons/s2-live.yaml --out ../season2-team.json
     python -m scripts.export_team --budget 30 --max-evals 400       # shorter / reproducible
     python -m scripts.export_team --budget 0                        # legal team only, no battles
+    python -m scripts.export_team --season ../seasons/s2.yaml --out - > season2-team.json   # JSON on stdout
 
 Runs the recommender (search.py): a legal team first, then simulation against the optimisation
 opponents (default: opponents/optimization/, or opponents/sample.json while that is empty)
@@ -43,7 +44,9 @@ def default_opponents() -> list[Path]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--season", type=Path, default=season_path_for("S1"), help="season YAML file")
-    ap.add_argument("--out", type=Path, help="output JSON (default: seasonN-team.json at the repo root)")
+    ap.add_argument("--out", type=Path,
+                    help="output JSON (default: seasonN-team.json at the repo root); '-' writes it to stdout "
+                         "and the progress lines to stderr (handy from a container)")
     ap.add_argument("--snapshot", type=Path, help="snapshot SQLite file (default: data/snapshot.sqlite)")
     ap.add_argument("--opponents", type=Path, nargs="*", help="opponent files or directories")
     ap.add_argument("--budget", type=float, default=DEFAULT_TOTAL_S,
@@ -53,6 +56,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report", type=Path, help="also write the run's details (timings, fitness) as JSON")
     args = ap.parse_args(argv)
 
+    to_stdout = str(args.out) == "-"
+    log = (lambda *a: print(*a, file=sys.stderr)) if to_stdout else print
     t0 = time.perf_counter()
     try:
         dex, season = open_rules(args.season, args.snapshot)
@@ -77,21 +82,26 @@ def main(argv: list[str] | None = None) -> int:
         print(f"refusing to write: {[v.message for v in check.violations]}", file=sys.stderr)
         return 1
 
-    out = args.out or default_out(season.season)
-    out.write_text(json.dumps(payload, indent=2) + "\n")
+    text = json.dumps(payload, indent=2) + "\n"
+    if to_stdout:
+        out = "stdout"
+        sys.stdout.write(text)
+    else:
+        out = args.out or default_out(season.season)
+        out.write_text(text)
 
-    print(f"{season.season}: legal team via {rec.method} -> {out}")
+    log(f"{season.season}: legal team via {rec.method} -> {out}")
     for c, entry in zip(rec.members, payload["team"]):
-        print(f"  {entry['slot']}. {c.name:<14} BST {c.mon.bst:<4} {c.ability:<16} {', '.join(c.moves)}")
-    print("  caps: " + ", ".join(f">{c.gt}: {c.count}/{c.max}" for c in check.cap_counts))
+        log(f"  {entry['slot']}. {c.name:<14} BST {c.mon.bst:<4} {c.ability:<16} {', '.join(c.moves)}")
+    log("  caps: " + ", ".join(f">{c.gt}: {c.count}/{c.max}" for c in check.cap_counts))
     if rec.evaluation:
-        print(f"  search: {len(opponents)} opponents, fitness {rec.start_fitness:.3f} -> "
+        log(f"  search: {len(opponents)} opponents, fitness {rec.start_fitness:.3f} -> "
               f"{rec.evaluation.fitness:.3f} (win rate {rec.evaluation.win_rate:.1%} over "
               f"{rec.evaluation.games} games), {rec.evals} evaluations, {rec.battles} battles, "
               f"{len(rec.accepted)} changes kept")
     elif rec.reason:
-        print(f"  search skipped: {rec.reason}")
-    print(f"timings: {stages}, total {time.perf_counter() - t0:.2f}s")
+        log(f"  search skipped: {rec.reason}")
+    log(f"timings: {stages}, total {time.perf_counter() - t0:.2f}s")
     if args.report:
         args.report.write_text(json.dumps(report(rec, opponents, time.perf_counter() - t0), indent=1) + "\n")
     return 0

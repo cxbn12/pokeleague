@@ -7,7 +7,10 @@ error for that season only. Season ids are file stems: s1, s2-cap0, ...
 Settings (environment):
     POKELEAGUE_DB            snapshot path (default data/snapshot.sqlite)
     POKELEAGUE_SEASON        current season id (default s1)
-    POKELEAGUE_SEASONS_DIR   season files (default seasons/)
+    POKELEAGUE_SEASONS_DIR   season folders, separated by ':' (default seasons/); a file in an
+                             earlier folder wins. Compose uses "/repo/seasons-live:/repo/seasons":
+                             the mounted repo folder for live edits, then the copy in the image,
+                             so the app still has its seasons if the host folder cannot be mounted
     POKELEAGUE_OPPONENTS_DIR opponent pools (default opponents/)
 """
 
@@ -35,28 +38,34 @@ class OpponentEntry:
 
 
 class Seasons:
-    """seasons/*.yaml, loaded lazily and reloaded when the file changes."""
+    """seasons/*.yaml, loaded lazily and reloaded when the file changes. With several folders,
+    a season id comes from the first folder that has the file."""
 
-    def __init__(self, directory: Path, dex: Dex):
-        self.dir, self.dex = directory, dex
+    def __init__(self, directories: Path | list[Path], dex: Dex):
+        self.dirs = [directories] if isinstance(directories, Path) else list(directories)
+        self.dex = dex
         self._cache: dict[str, tuple[float, Season]] = {}
         self._lock = threading.Lock()
 
     def ids(self) -> list[str]:
-        return sorted(p.stem for p in self.dir.glob("*.yaml"))
+        return sorted({p.stem for d in self.dirs for p in d.glob("*.yaml")})
+
+    def path(self, season_id: str) -> Path | None:
+        name = f"{season_id.lower()}.yaml"
+        return next((d / name for d in self.dirs if (d / name).is_file()), None)
 
     def get(self, season_id: str) -> Season:
         """KeyError if there is no such file; ConfigError if the file is invalid."""
-        path = self.dir / f"{season_id.lower()}.yaml"
-        if not path.is_file():
+        path = self.path(season_id)
+        if path is None:
             raise KeyError(season_id)
         mtime = path.stat().st_mtime
         with self._lock:
-            hit = self._cache.get(path.stem)
+            hit = self._cache.get(str(path))
             if hit and hit[0] == mtime:
                 return hit[1]
             season = load_season(path, self.dex.conn)
-            self._cache[path.stem] = (mtime, season)
+            self._cache[str(path)] = (mtime, season)
             return season
 
     def describe(self, season_id: str) -> dict:
@@ -73,8 +82,12 @@ class AppState:
         self.dex = Dex(db.connect(snapshot))
         self.catalog = Catalog(self.dex)
         self.db_path = Path(snapshot) if snapshot else db.db_path()
-        self.seasons = Seasons(Path(seasons_dir or os.environ.get("POKELEAGUE_SEASONS_DIR",
-                                                                   db.REPO_ROOT / "seasons")), self.dex)
+        if seasons_dir is not None:
+            dirs = [Path(seasons_dir)]
+        else:
+            env = os.environ.get("POKELEAGUE_SEASONS_DIR")
+            dirs = [Path(d) for d in env.split(os.pathsep) if d] if env else [db.REPO_ROOT / "seasons"]
+        self.seasons = Seasons(dirs, self.dex)
         self.current_season = (current_season or os.environ.get("POKELEAGUE_SEASON", "s1")).lower()
         self.snapshot_version = db.get_meta(self.dex.conn, "snapshot_version") or "unknown"
         root = Path(opponents_dir or os.environ.get("POKELEAGUE_OPPONENTS_DIR", db.REPO_ROOT / "opponents"))
