@@ -15,7 +15,7 @@ team under unseen Season 2 rules in about 110 s on 2 vCPU / 4 GB.
 ## Quick start
 
 ```bash
-git clone <this repo> && cd poke_league
+git clone <this repo> && cd pokeleague
 docker compose up          # first build about 1–2 min
 ```
 Open **http://localhost:8080** (API docs at http://localhost:8080/docs). Nothing else is needed: the
@@ -51,7 +51,7 @@ npm test
 | `season1-team.json`, `reports/s1-search.json` | `python -m scripts.export_team --budget 900 --max-evals 600 --seed 0 --report ../reports/s1-search.json` |
 | `reports/s1-eval.json` (our engine, baselines) | `python -m scripts.evaluate` |
 | `reports/showdown-eval.json` (Showdown's engine) | `cd ../eval && npm ci`, then `python -m scripts.showdown_eval` |
-| `reports/bench.md` (Season 2 rehearsal, 2 vCPU / 4 GB) | `docker compose build api`, then `docker run --rm --cpus 2 --memory 4g -v "$PWD/../reports":/repo/reports poke_league-api python -m scripts.bench_season --json /repo/reports/bench.json` (the image is named after the clone's folder) |
+| `reports/bench.md` (Season 2 rehearsal, 2 vCPU / 4 GB) | `docker compose build api`, then `docker run --rm --cpus 2 --memory 4g -v "$PWD/../reports":/repo/reports pokeleague-api python -m scripts.bench_season --json /repo/reports/bench.json` (the image is named after the clone's folder) |
 | `reports/loadtest.md` | `python3 scripts/loadtest.py --out reports/loadtest` (from the repo root, stack running) |
 
 ### Season 1 rules as implemented
