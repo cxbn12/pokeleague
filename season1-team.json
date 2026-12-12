@@ -3,68 +3,68 @@
   "team": [
     {
       "slot": 1,
-      "pokemon": "sunkern",
-      "ability": "chlorophyll",
+      "pokemon": "pawmot",
+      "ability": "volt-absorb",
       "moves": [
-        "leaf-storm",
+        "close-combat",
+        "supercell-slam",
         "double-edge",
-        "earth-power",
-        "energy-ball"
+        "play-rough"
       ]
     },
     {
       "slot": 2,
-      "pokemon": "snom",
-      "ability": "shield-dust",
+      "pokemon": "mimikyu-disguised",
+      "ability": "disguise",
       "moves": [
-        "bug-buzz",
-        "tera-blast",
-        "icy-wind",
-        "fairy-wind"
+        "play-rough",
+        "wood-hammer",
+        "shadow-claw",
+        "leech-life"
       ]
     },
     {
       "slot": 3,
-      "pokemon": "azurill",
-      "ability": "thick-fat",
+      "pokemon": "metang",
+      "ability": "clear-body",
       "moves": [
-        "hyper-voice",
-        "alluring-voice",
-        "ice-beam",
-        "surf"
+        "meteor-mash",
+        "double-edge",
+        "zen-headbutt",
+        "earthquake"
       ]
     },
     {
       "slot": 4,
-      "pokemon": "kricketot",
-      "ability": "shed-skin",
+      "pokemon": "hydreigon",
+      "ability": "levitate",
       "moves": [
-        "lunge",
-        "tera-blast",
-        "skitter-smack",
-        "bug-bite"
+        "draco-meteor",
+        "dark-pulse",
+        "fire-blast",
+        "earth-power"
       ]
     },
     {
       "slot": 5,
-      "pokemon": "ralts",
-      "ability": "synchronize",
+      "pokemon": "haunter",
+      "ability": "levitate",
       "moves": [
-        "psychic",
-        "alluring-voice",
-        "hyper-voice",
-        "thunderbolt"
+        "sludge-wave",
+        "shadow-ball",
+        "energy-ball",
+        "psychic"
       ]
     },
     {
       "slot": 6,
-      "pokemon": "feebas",
-      "ability": "swift-swim",
+      "pokemon": "rillaboom",
+      "ability": "overgrow",
       "moves": [
+        "wood-hammer",
         "double-edge",
-        "waterfall",
-        "ice-beam",
-        "dragon-pulse"
+        "earthquake",
+        "brick-break"
       ]
     }
   ]

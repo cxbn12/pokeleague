@@ -1,0 +1,35 @@
+# Rehearsal: tighter BST limits. Only two members above 450, and no member above 500
+# (which also makes the >550 and >500 caps moot).
+season: S2
+
+format:              # battle settings, read by the simulator
+  level: 50
+  ivs: 31
+  evs: 0
+  nature: neutral
+
+team:
+  size: 6
+  max_moves: 4
+  min_damaging_moves: 1      # our addition: a team must be able to deal damage
+  default_form_only: true
+
+bans:
+  categories: [legendary, mythical, paradox, ultra_beast]
+  pokemon: []
+  moves: []
+  abilities: []
+  types: []
+
+limits:
+  bst_caps:                  # cumulative; each counts members with BST strictly greater than gt
+    - {gt: 550, max: 1}
+    - {gt: 500, max: 2}
+    - {gt: 450, max: 2}   # was 4 in S1
+  member_bst: {min: null, max: 500}
+  total_bst_max: null
+  max_per_type: null
+
+learnset:
+  version_group: scarlet-violet
+  policy: strict             # strict: only this version group; fallback: latest group if absent

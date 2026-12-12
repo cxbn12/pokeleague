@@ -1,0 +1,74 @@
+{
+ "name": "gen-bulky-1",
+ "style": "bulky",
+ "generated": true,
+ "description": "Top HP x defences among fully evolved non-legendary Pokémon.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "umbreon",
+   "ability": "synchronize",
+   "moves": [
+    "crunch",
+    "double-edge",
+    "psychic",
+    "alluring-voice"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "blissey",
+   "ability": "natural-cure",
+   "moves": [
+    "hyper-voice",
+    "fire-blast",
+    "ice-beam",
+    "psychic"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "ursaluna",
+   "ability": "guts",
+   "moves": [
+    "double-edge",
+    "headlong-rush",
+    "close-combat",
+    "gunk-shot"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "dondozo",
+   "ability": "unaware",
+   "moves": [
+    "wave-crash",
+    "double-edge",
+    "earthquake",
+    "crunch"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "coalossal",
+   "ability": "steam-engine",
+   "moves": [
+    "flare-blitz",
+    "power-gem",
+    "earthquake",
+    "body-slam"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "snorlax",
+   "ability": "immunity",
+   "moves": [
+    "double-edge",
+    "earthquake",
+    "gunk-shot",
+    "supercell-slam"
+   ]
+  }
+ ]
+}

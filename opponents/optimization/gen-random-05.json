@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-05",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 5); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "leavanny",
+   "ability": "swarm",
+   "moves": [
+    "leaf-blade",
+    "lunge",
+    "poison-jab",
+    "throat-chop"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "klefki",
+   "ability": "prankster",
+   "moves": [
+    "play-rough",
+    "flash-cannon",
+    "psychic",
+    "tera-blast"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "samurott",
+   "ability": "torrent",
+   "moves": [
+    "surf",
+    "megahorn",
+    "ice-beam",
+    "tera-blast"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "grimmsnarl",
+   "ability": "prankster",
+   "moves": [
+    "play-rough",
+    "crunch",
+    "hammer-arm",
+    "body-slam"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "ursaring",
+   "ability": "guts",
+   "moves": [
+    "double-edge",
+    "close-combat",
+    "earthquake",
+    "gunk-shot"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "hatterene",
+   "ability": "healer",
+   "moves": [
+    "psychic",
+    "dazzling-gleam",
+    "dark-pulse",
+    "shadow-ball"
+   ]
+  }
+ ]
+}

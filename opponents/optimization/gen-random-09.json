@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-09",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 9); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "sawsbuck",
+   "ability": "chlorophyll",
+   "moves": [
+    "double-edge",
+    "petal-blizzard",
+    "megahorn",
+    "high-horsepower"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "bombirdier",
+   "ability": "big-pecks",
+   "moves": [
+    "brave-bird",
+    "lash-out",
+    "stone-edge",
+    "take-down"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "milotic",
+   "ability": "marvel-scale",
+   "moves": [
+    "surf",
+    "ice-beam",
+    "dragon-pulse",
+    "alluring-voice"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "flapple",
+   "ability": "ripen",
+   "moves": [
+    "draco-meteor",
+    "leaf-storm",
+    "take-down",
+    "u-turn"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "skeledirge",
+   "ability": "blaze",
+   "moves": [
+    "overheat",
+    "shadow-ball",
+    "earth-power",
+    "hyper-voice"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "palossand",
+   "ability": "water-compaction",
+   "moves": [
+    "earth-power",
+    "shadow-ball",
+    "energy-ball",
+    "psychic"
+   ]
+  }
+ ]
+}

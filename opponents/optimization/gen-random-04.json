@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-04",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 4); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "hawlucha",
+   "ability": "limber",
+   "moves": [
+    "brave-bird",
+    "close-combat",
+    "body-slam",
+    "iron-head"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "galvantula",
+   "ability": "compound-eyes",
+   "moves": [
+    "bug-buzz",
+    "thunderbolt",
+    "energy-ball",
+    "tera-blast"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "overqwil",
+   "ability": "poison-point",
+   "moves": [
+    "gunk-shot",
+    "crunch",
+    "double-edge",
+    "liquidation"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "venusaur",
+   "ability": "overgrow",
+   "moves": [
+    "leaf-storm",
+    "sludge-bomb",
+    "double-edge",
+    "earth-power"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "sandaconda",
+   "ability": "sand-spit",
+   "moves": [
+    "earthquake",
+    "body-slam",
+    "iron-head",
+    "stone-edge"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "swampert",
+   "ability": "torrent",
+   "moves": [
+    "earthquake",
+    "liquidation",
+    "double-edge",
+    "hammer-arm"
+   ]
+  }
+ ]
+}

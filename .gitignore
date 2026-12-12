@@ -17,6 +17,9 @@ __pycache__/
 node_modules/
 frontend/dist/
 
+# Git
+.git
+
 # Private working documents (not part of the submission)
 *.pdf
 *.docx

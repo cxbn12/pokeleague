@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-10",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 10); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "charizard",
+   "ability": "blaze",
+   "moves": [
+    "overheat",
+    "hurricane",
+    "double-edge",
+    "dragon-pulse"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "yanmega",
+   "ability": "speed-boost",
+   "moves": [
+    "bug-buzz",
+    "air-slash",
+    "psychic",
+    "uproar"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "lucario",
+   "ability": "steadfast",
+   "moves": [
+    "close-combat",
+    "flash-cannon",
+    "earthquake",
+    "psychic"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "goodra",
+   "ability": "sap-sipper",
+   "moves": [
+    "draco-meteor",
+    "sludge-wave",
+    "fire-blast",
+    "power-whip"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "komala",
+   "ability": "comatose",
+   "moves": [
+    "double-edge",
+    "superpower",
+    "wood-hammer",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "mudsdale",
+   "ability": "own-tempo",
+   "moves": [
+    "earthquake",
+    "close-combat",
+    "double-edge",
+    "iron-head"
+   ]
+  }
+ ]
+}

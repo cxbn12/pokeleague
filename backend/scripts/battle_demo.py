@@ -20,7 +20,7 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from app import db
-from app.battle.damage import ABILITY_IMMUNITIES
+from app.battle.abilities import simulated
 from app.battle.engine import ENGINE_VERSION, simulate
 from app.battle.events import BattleResult, Event
 from app.battle.explain import pretty, pretty_move, summarize
@@ -55,6 +55,14 @@ def format_event(e: Event) -> str | None:
         eff = "" if e.effectiveness in (None, 1.0) else f" x{e.effectiveness:g}"
         crit = " crit" if e.detail == "crit" else ""
         return f"{_who(e.side):>4}  {a}'s {m} hits {t} for {e.damage}{eff}{crit} ({e.hp_after}/{e.max_hp} HP)"
+    if e.kind == "STAT":
+        change, _, cause = (e.detail or "").partition("; ability:")
+        stat, _, change = change.partition(":")
+        names = {"atk": "Attack", "def": "Defense", "spa": "Sp. Atk", "spd": "Sp. Def", "spe": "Speed"}
+        why = f"{pretty_move(cause)}, {t}" if cause else m
+        if change == "blocked":
+            return f"{_who(e.side):>4}  {a}'s {pretty_move(cause)} blocks {t}'s Intimidate"
+        return f"{_who(e.side):>4}  {a}'s {names.get(stat, stat)} {change} ({why})"
     if e.kind == "FAINT":
         return f"{_who(e.side):>4}  {a} fainted"
     if e.kind == "TURN_CAP":
@@ -126,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"warning: our team is not legal in {season.season} "
               f"({', '.join(v.code for v in check.violations)}); playing anyway")
     ignored = sorted({f"{e.get('ability')} ({pretty(e['pokemon'])})" for e in entries + opp_raw["team"]
-                      if e.get("ability") and e["ability"] not in ABILITY_IMMUNITIES})
+                      if e.get("ability") and not simulated(e["ability"])})
     if ignored:
         print(f"abilities not simulated: {', '.join(ignored)}")
     if args.log != "none":

@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-07",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 7); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "dragapult",
+   "ability": "clear-body",
+   "moves": [
+    "draco-meteor",
+    "double-edge",
+    "shadow-ball",
+    "psychic-fangs"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "jolteon",
+   "ability": "volt-absorb",
+   "moves": [
+    "thunderbolt",
+    "hyper-voice",
+    "alluring-voice",
+    "shadow-ball"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "dodrio",
+   "ability": "run-away",
+   "moves": [
+    "brave-bird",
+    "double-edge",
+    "lunge",
+    "throat-chop"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "gengar",
+   "ability": "cursed-body",
+   "moves": [
+    "sludge-wave",
+    "shadow-ball",
+    "energy-ball",
+    "psychic"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "tentacruel",
+   "ability": "clear-body",
+   "moves": [
+    "sludge-wave",
+    "surf",
+    "ice-beam",
+    "dazzling-gleam"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "lapras",
+   "ability": "water-absorb",
+   "moves": [
+    "ice-beam",
+    "sparkling-aria",
+    "double-edge",
+    "earthquake"
+   ]
+  }
+ ]
+}

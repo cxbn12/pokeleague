@@ -1,0 +1,74 @@
+{
+ "name": "hand-s1-legal-2",
+ "style": "s1-legal",
+ "generated": false,
+ "description": "Hand-written: a second S1-legal entrant-style team, bulkier, held out.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "tyranitar",
+   "ability": "sand-stream",
+   "moves": [
+    "stone-edge",
+    "crunch",
+    "earthquake",
+    "ice-punch"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "quaquaval",
+   "ability": "moxie",
+   "moves": [
+    "aqua-step",
+    "close-combat",
+    "brave-bird",
+    "ice-spinner"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "corviknight",
+   "ability": "mirror-armor",
+   "moves": [
+    "brave-bird",
+    "iron-head",
+    "drill-peck",
+    "u-turn"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "pawmot",
+   "ability": "iron-fist",
+   "moves": [
+    "close-combat",
+    "ice-punch",
+    "thunder-punch",
+    "quick-attack"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "lokix",
+   "ability": "tinted-lens",
+   "moves": [
+    "first-impression",
+    "sucker-punch",
+    "leech-life",
+    "throat-chop"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "dugtrio",
+   "ability": "arena-trap",
+   "moves": [
+    "earthquake",
+    "stone-edge",
+    "sucker-punch",
+    "rock-slide"
+   ]
+  }
+ ]
+}

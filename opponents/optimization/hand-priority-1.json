@@ -1,0 +1,74 @@
+{
+ "name": "hand-priority-1",
+ "style": "priority",
+ "generated": false,
+ "description": "Hand-written: priority attackers that finish weakened targets before they can move.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "talonflame",
+   "ability": "gale-wings",
+   "moves": [
+    "brave-bird",
+    "flare-blitz",
+    "quick-attack",
+    "u-turn"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "dragonite",
+   "ability": "multiscale",
+   "moves": [
+    "extreme-speed",
+    "dragon-claw",
+    "earthquake",
+    "fire-punch"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "weavile",
+   "ability": "pressure",
+   "moves": [
+    "ice-shard",
+    "night-slash",
+    "ice-punch",
+    "brick-break"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "lucario",
+   "ability": "inner-focus",
+   "moves": [
+    "extreme-speed",
+    "close-combat",
+    "meteor-mash",
+    "crunch"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "scizor",
+   "ability": "technician",
+   "moves": [
+    "bullet-punch",
+    "x-scissor",
+    "close-combat",
+    "aerial-ace"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "kingambit",
+   "ability": "supreme-overlord",
+   "moves": [
+    "kowtow-cleave",
+    "iron-head",
+    "brick-break",
+    "night-slash"
+   ]
+  }
+ ]
+}

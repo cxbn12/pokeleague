@@ -1,0 +1,708 @@
+{
+ "season": "S1",
+ "rules_hash": "0dee9d1dd427b341",
+ "engine_version": "0.4.0",
+ "showdown_sim": "@pkmn/sim 0.11.2 (gen9customgame, no items, Hardy nature)",
+ "snapshot_version": "20261209T152027Z",
+ "team_file": "season1-team.json",
+ "games_per_opponent": 100,
+ "seed_base": 1000000,
+ "draw": "half a win",
+ "name_fixes": {
+  "indeedee-male": "Indeedee",
+  "basculegion-male": "Basculegion"
+ },
+ "unknown_names": [],
+ "pools": {
+  "holdout": [
+   "gen-balanced-2",
+   "gen-bulky-2",
+   "gen-fast-2",
+   "gen-unrestricted-2",
+   "hand-paradox-2",
+   "hand-s1-legal-2"
+  ],
+  "optimization": [
+   "gen-balanced-1",
+   "gen-bulky-1",
+   "gen-fast-1",
+   "gen-random-01",
+   "gen-random-02",
+   "gen-random-03",
+   "gen-random-04",
+   "gen-random-05",
+   "gen-random-06",
+   "gen-random-07",
+   "gen-random-08",
+   "gen-random-09",
+   "gen-random-10",
+   "gen-random-11",
+   "gen-random-12",
+   "gen-unrestricted-1",
+   "hand-priority-1",
+   "hand-s1-legal-1"
+  ]
+ },
+ "results": {
+  "ours": {
+   "team": [
+    "pawmot",
+    "mimikyu-disguised",
+    "metang",
+    "hydreigon",
+    "haunter",
+    "rillaboom"
+   ],
+   "holdout": {
+    "ours": {
+     "win_rate": 0.355,
+     "ci95": [
+      0.3177,
+      0.3941
+     ],
+     "games": 600
+    },
+    "showdown": {
+     "win_rate": 0.42,
+     "ci95": [
+      0.3811,
+      0.4599
+     ],
+     "games": 600
+    },
+    "gap": 0.065,
+    "per_opponent": {
+     "gen-balanced-2": {
+      "ours": 0.51,
+      "showdown": 0.61,
+      "gap": 0.1,
+      "showdown_turns": 12.2,
+      "showdown_capped": 0
+     },
+     "gen-bulky-2": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 13.8,
+      "showdown_capped": 0
+     },
+     "gen-fast-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 12.6,
+      "showdown_capped": 0
+     },
+     "gen-unrestricted-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 12.1,
+      "showdown_capped": 0
+     },
+     "hand-paradox-2": {
+      "ours": 0.01,
+      "showdown": 0.0,
+      "gap": -0.01,
+      "showdown_turns": 10.9,
+      "showdown_capped": 0
+     },
+     "hand-s1-legal-2": {
+      "ours": 0.61,
+      "showdown": 0.91,
+      "gap": 0.3,
+      "showdown_turns": 11.8,
+      "showdown_capped": 0
+     }
+    }
+   },
+   "optimization": {
+    "ours": {
+     "win_rate": 0.805,
+     "ci95": [
+      0.7861,
+      0.8226
+     ],
+     "games": 1800
+    },
+    "showdown": {
+     "win_rate": 0.7789,
+     "ci95": [
+      0.7591,
+      0.7975
+     ],
+     "games": 1800
+    },
+    "gap": -0.0261,
+    "per_opponent": {
+     "gen-balanced-1": {
+      "ours": 0.88,
+      "showdown": 0.75,
+      "gap": -0.13,
+      "showdown_turns": 13.1,
+      "showdown_capped": 0
+     },
+     "gen-bulky-1": {
+      "ours": 1.0,
+      "showdown": 0.98,
+      "gap": -0.02,
+      "showdown_turns": 14.1,
+      "showdown_capped": 0
+     },
+     "gen-fast-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 11.9,
+      "showdown_capped": 0
+     },
+     "gen-random-01": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 11.3,
+      "showdown_capped": 0
+     },
+     "gen-random-02": {
+      "ours": 1.0,
+      "showdown": 0.97,
+      "gap": -0.03,
+      "showdown_turns": 11.3,
+      "showdown_capped": 0
+     },
+     "gen-random-03": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 13.1,
+      "showdown_capped": 0
+     },
+     "gen-random-04": {
+      "ours": 0.95,
+      "showdown": 0.98,
+      "gap": 0.03,
+      "showdown_turns": 14,
+      "showdown_capped": 0
+     },
+     "gen-random-05": {
+      "ours": 0.96,
+      "showdown": 0.92,
+      "gap": -0.04,
+      "showdown_turns": 15.9,
+      "showdown_capped": 0
+     },
+     "gen-random-06": {
+      "ours": 0.94,
+      "showdown": 1.0,
+      "gap": 0.06,
+      "showdown_turns": 15.6,
+      "showdown_capped": 0
+     },
+     "gen-random-07": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 11.2,
+      "showdown_capped": 0
+     },
+     "gen-random-08": {
+      "ours": 1.0,
+      "showdown": 0.98,
+      "gap": -0.02,
+      "showdown_turns": 12.8,
+      "showdown_capped": 0
+     },
+     "gen-random-09": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 11.2,
+      "showdown_capped": 0
+     },
+     "gen-random-10": {
+      "ours": 1.0,
+      "showdown": 0.94,
+      "gap": -0.06,
+      "showdown_turns": 13.1,
+      "showdown_capped": 0
+     },
+     "gen-random-11": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 13.4,
+      "showdown_capped": 0
+     },
+     "gen-random-12": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 13.1,
+      "showdown_capped": 0
+     },
+     "gen-unrestricted-1": {
+      "ours": 0.02,
+      "showdown": 0.0,
+      "gap": -0.02,
+      "showdown_turns": 13.4,
+      "showdown_capped": 0
+     },
+     "hand-priority-1": {
+      "ours": 0.87,
+      "showdown": 0.61,
+      "gap": -0.26,
+      "showdown_turns": 13,
+      "showdown_capped": 0
+     },
+     "hand-s1-legal-1": {
+      "ours": 0.87,
+      "showdown": 0.89,
+      "gap": 0.02,
+      "showdown_turns": 15,
+      "showdown_capped": 0
+     }
+    }
+   }
+  },
+  "greedy": {
+   "team": [
+    "hydreigon",
+    "rillaboom",
+    "passimian",
+    "tauros",
+    "haunter",
+    "braixen"
+   ],
+   "holdout": {
+    "ours": {
+     "win_rate": 0.2292,
+     "ci95": [
+      0.1973,
+      0.2645
+     ],
+     "games": 600
+    },
+    "showdown": {
+     "win_rate": 0.2,
+     "ci95": [
+      0.1699,
+      0.2339
+     ],
+     "games": 600
+    },
+    "gap": -0.0292,
+    "per_opponent": {
+     "gen-balanced-2": {
+      "ours": 0.05,
+      "showdown": 0.06,
+      "gap": 0.01,
+      "showdown_turns": 10,
+      "showdown_capped": 0
+     },
+     "gen-bulky-2": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 11.5,
+      "showdown_capped": 0
+     },
+     "gen-fast-2": {
+      "ours": 0.055,
+      "showdown": 0.07,
+      "gap": 0.015,
+      "showdown_turns": 11.8,
+      "showdown_capped": 0
+     },
+     "gen-unrestricted-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 11.3,
+      "showdown_capped": 0
+     },
+     "hand-paradox-2": {
+      "ours": 0.01,
+      "showdown": 0.0,
+      "gap": -0.01,
+      "showdown_turns": 10.5,
+      "showdown_capped": 0
+     },
+     "hand-s1-legal-2": {
+      "ours": 0.26,
+      "showdown": 0.07,
+      "gap": -0.19,
+      "showdown_turns": 11.3,
+      "showdown_capped": 0
+     }
+    }
+   },
+   "optimization": {
+    "ours": {
+     "win_rate": 0.5489,
+     "ci95": [
+      0.5258,
+      0.5717
+     ],
+     "games": 1800
+    },
+    "showdown": {
+     "win_rate": 0.5067,
+     "ci95": [
+      0.4836,
+      0.5297
+     ],
+     "games": 1800
+    },
+    "gap": -0.0422,
+    "per_opponent": {
+     "gen-balanced-1": {
+      "ours": 0.15,
+      "showdown": 0.09,
+      "gap": -0.06,
+      "showdown_turns": 12.9,
+      "showdown_capped": 0
+     },
+     "gen-bulky-1": {
+      "ours": 0.8,
+      "showdown": 0.89,
+      "gap": 0.09,
+      "showdown_turns": 12.3,
+      "showdown_capped": 0
+     },
+     "gen-fast-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 12.8,
+      "showdown_capped": 0
+     },
+     "gen-random-01": {
+      "ours": 0.89,
+      "showdown": 0.94,
+      "gap": 0.05,
+      "showdown_turns": 11.5,
+      "showdown_capped": 0
+     },
+     "gen-random-02": {
+      "ours": 0.75,
+      "showdown": 0.82,
+      "gap": 0.07,
+      "showdown_turns": 11.6,
+      "showdown_capped": 0
+     },
+     "gen-random-03": {
+      "ours": 1.0,
+      "showdown": 1.0,
+      "gap": 0.0,
+      "showdown_turns": 11.6,
+      "showdown_capped": 0
+     },
+     "gen-random-04": {
+      "ours": 0.98,
+      "showdown": 0.97,
+      "gap": -0.01,
+      "showdown_turns": 12.7,
+      "showdown_capped": 0
+     },
+     "gen-random-05": {
+      "ours": 1.0,
+      "showdown": 0.99,
+      "gap": -0.01,
+      "showdown_turns": 9.6,
+      "showdown_capped": 0
+     },
+     "gen-random-06": {
+      "ours": 0.03,
+      "showdown": 0.07,
+      "gap": 0.04,
+      "showdown_turns": 11.2,
+      "showdown_capped": 0
+     },
+     "gen-random-07": {
+      "ours": 0.05,
+      "showdown": 0.05,
+      "gap": 0.0,
+      "showdown_turns": 11.5,
+      "showdown_capped": 0
+     },
+     "gen-random-08": {
+      "ours": 0.04,
+      "showdown": 0.0,
+      "gap": -0.04,
+      "showdown_turns": 15,
+      "showdown_capped": 0
+     },
+     "gen-random-09": {
+      "ours": 0.85,
+      "showdown": 0.87,
+      "gap": 0.02,
+      "showdown_turns": 12.8,
+      "showdown_capped": 0
+     },
+     "gen-random-10": {
+      "ours": 0.09,
+      "showdown": 0.09,
+      "gap": 0.0,
+      "showdown_turns": 11.3,
+      "showdown_capped": 0
+     },
+     "gen-random-11": {
+      "ours": 0.97,
+      "showdown": 0.97,
+      "gap": 0.0,
+      "showdown_turns": 11.3,
+      "showdown_capped": 0
+     },
+     "gen-random-12": {
+      "ours": 1.0,
+      "showdown": 0.99,
+      "gap": -0.01,
+      "showdown_turns": 13.2,
+      "showdown_capped": 0
+     },
+     "gen-unrestricted-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 8.9,
+      "showdown_capped": 0
+     },
+     "hand-priority-1": {
+      "ours": 0.91,
+      "showdown": 0.26,
+      "gap": -0.65,
+      "showdown_turns": 13.9,
+      "showdown_capped": 0
+     },
+     "hand-s1-legal-1": {
+      "ours": 0.37,
+      "showdown": 0.12,
+      "gap": -0.25,
+      "showdown_turns": 13.2,
+      "showdown_capped": 0
+     }
+    }
+   }
+  },
+  "lowest-bst": {
+   "team": [
+    "sunkern",
+    "snom",
+    "azurill",
+    "kricketot",
+    "ralts",
+    "feebas"
+   ],
+   "holdout": {
+    "ours": {
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0064
+     ],
+     "games": 600
+    },
+    "showdown": {
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0064
+     ],
+     "games": 600
+    },
+    "gap": 0.0,
+    "per_opponent": {
+     "gen-balanced-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.1,
+      "showdown_capped": 0
+     },
+     "gen-bulky-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7,
+      "showdown_capped": 0
+     },
+     "gen-fast-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.4,
+      "showdown_capped": 0
+     },
+     "gen-unrestricted-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6,
+      "showdown_capped": 0
+     },
+     "hand-paradox-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6,
+      "showdown_capped": 0
+     },
+     "hand-s1-legal-2": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.2,
+      "showdown_capped": 0
+     }
+    }
+   },
+   "optimization": {
+    "ours": {
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0021
+     ],
+     "games": 1800
+    },
+    "showdown": {
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0021
+     ],
+     "games": 1800
+    },
+    "gap": 0.0,
+    "per_opponent": {
+     "gen-balanced-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6.5,
+      "showdown_capped": 0
+     },
+     "gen-bulky-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 12.2,
+      "showdown_capped": 0
+     },
+     "gen-fast-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.4,
+      "showdown_capped": 0
+     },
+     "gen-random-01": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6,
+      "showdown_capped": 0
+     },
+     "gen-random-02": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6,
+      "showdown_capped": 0
+     },
+     "gen-random-03": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6.2,
+      "showdown_capped": 0
+     },
+     "gen-random-04": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6,
+      "showdown_capped": 0
+     },
+     "gen-random-05": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.3,
+      "showdown_capped": 0
+     },
+     "gen-random-06": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6.5,
+      "showdown_capped": 0
+     },
+     "gen-random-07": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.3,
+      "showdown_capped": 0
+     },
+     "gen-random-08": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 9.6,
+      "showdown_capped": 0
+     },
+     "gen-random-09": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6,
+      "showdown_capped": 0
+     },
+     "gen-random-10": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.4,
+      "showdown_capped": 0
+     },
+     "gen-random-11": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.6,
+      "showdown_capped": 0
+     },
+     "gen-random-12": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6.2,
+      "showdown_capped": 0
+     },
+     "gen-unrestricted-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6,
+      "showdown_capped": 0
+     },
+     "hand-priority-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 6.6,
+      "showdown_capped": 0
+     },
+     "hand-s1-legal-1": {
+      "ours": 0.0,
+      "showdown": 0.0,
+      "gap": 0.0,
+      "showdown_turns": 7.1,
+      "showdown_capped": 0
+     }
+    }
+   }
+  }
+ }
+}

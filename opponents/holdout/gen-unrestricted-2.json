@@ -1,0 +1,74 @@
+{
+ "name": "gen-unrestricted-2",
+ "style": "unrestricted",
+ "generated": true,
+ "description": "Two legendary/mythical/paradox/ultra beast members plus four top-scored others.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "arceus",
+   "ability": "multitype",
+   "moves": [
+    "double-edge",
+    "flare-blitz",
+    "draco-meteor",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "sneasler",
+   "ability": "pressure",
+   "moves": [
+    "close-combat",
+    "gunk-shot",
+    "throat-chop",
+    "x-scissor"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "palkia",
+   "ability": "pressure",
+   "moves": [
+    "draco-meteor",
+    "surf",
+    "fire-blast",
+    "earth-power"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "volcarona",
+   "ability": "flame-body",
+   "moves": [
+    "overheat",
+    "bug-buzz",
+    "psychic",
+    "tera-blast"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "ceruledge",
+   "ability": "flash-fire",
+   "moves": [
+    "flare-blitz",
+    "close-combat",
+    "shadow-claw",
+    "dragon-claw"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "rillaboom",
+   "ability": "overgrow",
+   "moves": [
+    "wood-hammer",
+    "double-edge",
+    "earthquake",
+    "brick-break"
+   ]
+  }
+ ]
+}

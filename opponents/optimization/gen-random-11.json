@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-11",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 11); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "shiftry",
+   "ability": "chlorophyll",
+   "moves": [
+    "leaf-storm",
+    "double-edge",
+    "throat-chop",
+    "x-scissor"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "klefki",
+   "ability": "prankster",
+   "moves": [
+    "play-rough",
+    "flash-cannon",
+    "psychic",
+    "tera-blast"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "ludicolo",
+   "ability": "swift-swim",
+   "moves": [
+    "leaf-storm",
+    "surf",
+    "double-edge",
+    "ice-beam"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "victreebel",
+   "ability": "chlorophyll",
+   "moves": [
+    "leaf-storm",
+    "sludge-wave",
+    "body-slam",
+    "leech-life"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "incineroar",
+   "ability": "blaze",
+   "moves": [
+    "flare-blitz",
+    "darkest-lariat",
+    "close-combat",
+    "double-edge"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "oranguru",
+   "ability": "inner-focus",
+   "moves": [
+    "hyper-voice",
+    "psychic",
+    "energy-ball",
+    "thunderbolt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-08",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 8); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "ninetales",
+   "ability": "flash-fire",
+   "moves": [
+    "overheat",
+    "double-edge",
+    "energy-ball",
+    "dark-pulse"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "tentacruel",
+   "ability": "clear-body",
+   "moves": [
+    "sludge-wave",
+    "surf",
+    "ice-beam",
+    "dazzling-gleam"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "indeedee-male",
+   "ability": "inner-focus",
+   "moves": [
+    "hyper-voice",
+    "psychic",
+    "energy-ball",
+    "dazzling-gleam"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "brambleghast",
+   "ability": "wind-rider",
+   "moves": [
+    "power-whip",
+    "shadow-ball",
+    "facade",
+    "skitter-smack"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "heracross",
+   "ability": "swarm",
+   "moves": [
+    "close-combat",
+    "megahorn",
+    "double-edge",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "tatsugiri-curly",
+   "ability": "commander",
+   "moves": [
+    "draco-meteor",
+    "surf",
+    "tera-blast",
+    "icy-wind"
+   ]
+  }
+ ]
+}

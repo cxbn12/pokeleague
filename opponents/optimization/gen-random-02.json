@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-02",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 2); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "staraptor",
+   "ability": "intimidate",
+   "moves": [
+    "brave-bird",
+    "double-edge",
+    "close-combat",
+    "u-turn"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "swanna",
+   "ability": "keen-eye",
+   "moves": [
+    "brave-bird",
+    "surf",
+    "double-edge",
+    "ice-beam"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "gyarados",
+   "ability": "intimidate",
+   "moves": [
+    "aqua-tail",
+    "double-edge",
+    "earthquake",
+    "crunch"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "metagross",
+   "ability": "clear-body",
+   "moves": [
+    "psychic-fangs",
+    "meteor-mash",
+    "double-edge",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "cacturne",
+   "ability": "sand-veil",
+   "moves": [
+    "leaf-storm",
+    "dark-pulse",
+    "body-slam",
+    "focus-blast"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "slowbro",
+   "ability": "oblivious",
+   "moves": [
+    "psychic",
+    "surf",
+    "fire-blast",
+    "ice-beam"
+   ]
+  }
+ ]
+}

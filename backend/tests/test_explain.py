@@ -131,3 +131,16 @@ def test_turn_ranges():
     assert _turns_text([1, 2]) == "turns 1–2"
     assert _turns_text([1, 3]) == "turns 1 and 3"
     assert _turns_text([7, 1, 2, 3, 9, 10]) == "turns 1–3, 7 and 9–10"
+
+
+def test_intimidate_line_lists_each_drop_from_events():
+    ev = [Event(0, "SEND_OUT", "p1", "pawmot"), Event(0, "SEND_OUT", "p2", "tauros"),
+          Event(0, "STAT", "p1", "pawmot", target="tauros", detail="atk:-1 -> -1; ability:intimidate"),
+          Event(3, "STAT", "p1", "hawlucha", target="arcanine", detail="atk:-1 -> -1; ability:intimidate"),
+          Event(4, "STAT", "p2", "gyarados", target="metagross", detail="atk:blocked; ability:clear-body"),
+          Event(5, "WIN", "p2")]
+    lines = explain(BattleResult("p2", 5, 0, "test", ev), "p1")
+    [line] = [x for x in lines if x["kind"] == "intimidate"]
+    assert line["turns"] == [0, 3]
+    assert line["text"] == ("The opponent's Intimidate lowered our Attack twice: "
+                            "Tauros on Pawmot at the start; Arcanine on Hawlucha on turn 3.")

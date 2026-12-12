@@ -1,0 +1,74 @@
+{
+ "name": "gen-balanced-1",
+ "style": "balanced",
+ "generated": true,
+ "description": "Greedy best team score: type coverage, few shared weaknesses, physical/special mix.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "tauros",
+   "ability": "intimidate",
+   "moves": [
+    "double-edge",
+    "close-combat",
+    "earthquake",
+    "wild-charge"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "hydreigon",
+   "ability": "levitate",
+   "moves": [
+    "draco-meteor",
+    "dark-pulse",
+    "fire-blast",
+    "earth-power"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "arcanine",
+   "ability": "intimidate",
+   "moves": [
+    "flare-blitz",
+    "close-combat",
+    "double-edge",
+    "wild-charge"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "rillaboom",
+   "ability": "overgrow",
+   "moves": [
+    "wood-hammer",
+    "double-edge",
+    "earthquake",
+    "brick-break"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "gholdengo",
+   "ability": "good-as-gold",
+   "moves": [
+    "make-it-rain",
+    "shadow-ball",
+    "psychic",
+    "thunderbolt"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "gallade",
+   "ability": "steadfast",
+   "moves": [
+    "close-combat",
+    "zen-headbutt",
+    "earthquake",
+    "leaf-blade"
+   ]
+  }
+ ]
+}

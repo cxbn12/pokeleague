@@ -40,6 +40,22 @@ class Stats:
         return (self.hp, self.atk, self.def_, self.spa, self.spd, self.spe)
 
 
+def stage_multiplier(stage: int) -> float:
+    """Stat stage -6..+6 -> multiplier: +1 = 3/2, -1 = 2/3, -2 = 1/2, ... as in the games."""
+    stage = max(-6, min(6, stage))
+    return (2 + stage) / 2 if stage >= 0 else 2 / (2 - stage)
+
+
+def apply_stages(stats: "Stats", stages: dict[str, int]) -> "Stats":
+    """Stats with stat stages applied (floored); HP never changes."""
+    if not any(stages.values()):
+        return stats
+    def f(name, value):
+        return int(value * stage_multiplier(stages.get(name, 0)))
+    return Stats(stats.hp, f("atk", stats.atk), f("def", stats.def_), f("spa", stats.spa),
+                 f("spd", stats.spd), f("spe", stats.spe))
+
+
 def _core(base: int, fmt: BattleFormat) -> int:
     return (2 * base + fmt.ivs + fmt.evs // 4) * fmt.level // 100
 

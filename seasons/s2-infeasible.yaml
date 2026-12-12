@@ -1,0 +1,40 @@
+# Season 2 rehearsal: rules no team can satisfy. The recommender must answer "infeasible"
+# (proven by exhaustive search), not time out and not return an illegal team.
+# Only 5 types are allowed and each may appear once, so at most 5 members fit a 6-member team.
+# Based on PokéLeague Season 1 rules.
+# Everything a season can change lives in this file; see backend/app/rules/config.py for the schema.
+# Unknown keys and unknown names (Pokémon, moves, abilities, types) are rejected when loaded.
+
+season: S2
+
+format:              # battle settings, read by the simulator
+  level: 50
+  ivs: 31
+  evs: 0
+  nature: neutral
+
+team:
+  size: 6
+  max_moves: 4
+  min_damaging_moves: 1      # our addition: a team must be able to deal damage
+  default_form_only: true
+
+bans:
+  categories: [legendary, mythical, paradox, ultra_beast]
+  pokemon: []
+  moves: []
+  abilities: []
+  types: [normal, fire, water, electric, grass, ice, fighting, poison, ground, flying, psychic, bug, rock]
+
+limits:
+  bst_caps:                  # cumulative; each counts members with BST strictly greater than gt
+    - {gt: 550, max: 1}
+    - {gt: 500, max: 2}
+    - {gt: 450, max: 4}
+  member_bst: {min: null, max: null}
+  total_bst_max: null
+  max_per_type: 1
+
+learnset:
+  version_group: scarlet-violet
+  policy: strict             # strict: only this version group; fallback: latest group if absent

@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-03",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 3); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "honchkrow",
+   "ability": "insomnia",
+   "moves": [
+    "brave-bird",
+    "double-edge",
+    "lash-out",
+    "psychic"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "torterra",
+   "ability": "overgrow",
+   "moves": [
+    "headlong-rush",
+    "wood-hammer",
+    "double-edge",
+    "crunch"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "bellibolt",
+   "ability": "electromorphosis",
+   "moves": [
+    "thunderbolt",
+    "hyper-voice",
+    "muddy-water",
+    "mud-shot"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "coalossal",
+   "ability": "steam-engine",
+   "moves": [
+    "flare-blitz",
+    "power-gem",
+    "earthquake",
+    "body-slam"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "reuniclus",
+   "ability": "overcoat",
+   "moves": [
+    "psychic",
+    "energy-ball",
+    "focus-blast",
+    "flash-cannon"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "hatterene",
+   "ability": "healer",
+   "moves": [
+    "psychic",
+    "dazzling-gleam",
+    "dark-pulse",
+    "shadow-ball"
+   ]
+  }
+ ]
+}

@@ -11,9 +11,14 @@ One active Pokémon per side. Each turn both sides pick a move (via a policy), t
              active Pokémon can damage the other (e.g. Normal-only vs Ghost), the battle is
              decided the same way at once ("stalemate"), instead of running out the cap.
 
+Recoil moves (Double-Edge, Brave Bird, ...) cost the user a share of the damage dealt, and
+moves with a guaranteed self stat drop (Draco Meteor, Close Combat, ...) lower the user's stat
+stages; stages change damage and turn order, and a critical hit ignores the attacker's drops.
 A Pokémon with no usable damaging move uses Struggle (typeless, 50 power, never misses,
 recoil of 1/4 of its max HP), as in the games.
-Not modelled: switching, status conditions, stat stages, PP, items, weather, most abilities.
+Intimidate (and the abilities that block, reflect or answer it) acts on entry; see
+abilities.py. Not modelled: switching, status conditions, chance-based stat changes, PP, items,
+weather, other abilities.
 
 All randomness comes from one random.Random(seed), drawn in a fixed order, so the same teams,
 policies and seed always give the same events.
@@ -25,13 +30,15 @@ import random
 from dataclasses import dataclass, field
 from typing import Callable, Iterable, Mapping
 
-from app.battle.damage import Side, is_immune, roll_damage
+from app.battle import abilities as ab
+from app.battle.damage import MAX_ROLL, MIN_ROLL, Side, calc, is_immune
 from app.battle.events import BattleResult, Event, SideId
-from app.battle.stats import Stats, battle_stats
+from app.battle.moves import RECOIL, SELF_DROPS
+from app.battle.stats import Stats, apply_stages, battle_stats
 from app.rules.config import BattleFormat
 from app.rules.dex import Dex, Mon, Move
 
-ENGINE_VERSION = "0.2.0"  # 0.2.0: MOVE order reason, IMMUNE names the type
+ENGINE_VERSION = "0.4.0"  # 0.4.0: Intimidate; 0.3.0: recoil and self stat drops; 0.2.0: order reason, immune type
 TURN_CAP = 300
 CRIT_CHANCE = 1 / 24
 STRUGGLE = Move(id=0, name="struggle", type="typeless", power=50, accuracy=None, priority=0,
@@ -45,11 +52,17 @@ class Battler:
     mon: Mon
     ability: str | None
     moves: tuple[Move, ...]
-    stats: Stats
+    stats: Stats                                   # level-adjusted, before stat stages
     hp: int = field(init=False)
+    stages: dict[str, int] = field(default_factory=dict)   # atk/def/spa/spd/spe, -6..+6
 
     def __post_init__(self) -> None:
         self.hp = self.stats.hp
+
+    @property
+    def current(self) -> Stats:
+        """Stats with stat stages applied: what damage and turn order use."""
+        return apply_stages(self.stats, self.stages)
 
     @property
     def name(self) -> str:
@@ -61,7 +74,7 @@ class Battler:
 
     @property
     def view(self) -> Side:
-        return Side(self.mon.types, self.stats, self.ability)
+        return Side(self.mon.types, self.current, self.ability)
 
     @property
     def attacks(self) -> tuple[Move, ...]:
@@ -145,7 +158,7 @@ class Battle:
     def _order(self, chosen: dict[SideId, Move]) -> tuple[list[SideId], str]:
         """Action order and why: "priority", "speed" or "speed tie" (seeded coin flip)."""
         def key(s: SideId):
-            return (chosen[s].priority, self.active[s].stats.spe)
+            return (chosen[s].priority, self.active[s].current.spe)
         k1, k2 = key("p1"), key("p2")
         if k1 == k2:
             return (["p1", "p2"] if self.rng.random() < 0.5 else ["p2", "p1"]), "speed tie"
@@ -166,8 +179,14 @@ class Battle:
                        "type:" + next(t for t in foe.mon.types
                                       if self.dex.type_chart.get(move.type, {}).get(t, 1.0) == 0))
             return
-        hit = roll_damage(move, me.view, foe.view, self.fmt.level, self.dex.type_chart, self.rng,
-                          self.crit_chance)
+        crit = self.crit_chance > 0 and self.rng.random() < self.crit_chance
+        attacker = me.view
+        if crit:  # a critical hit ignores the attacker's lowered Attack / Sp. Atk
+            s = attacker.stats
+            attacker = Side(me.mon.types, Stats(s.hp, max(s.atk, me.stats.atk), s.def_,
+                                                max(s.spa, me.stats.spa), s.spd, s.spe), me.ability)
+        hit = calc(move, attacker, foe.view, self.fmt.level, self.dex.type_chart,
+                   roll=self.rng.randint(MIN_ROLL, MAX_ROLL), crit=crit)
         dealt = min(hit.damage, foe.hp)
         foe.hp -= dealt
         self._emit("DAMAGE", side=side, actor=me.name, target=foe.name, move=move.name, damage=dealt,
@@ -175,20 +194,65 @@ class Battle:
                    detail="crit" if hit.crit else None)
         if foe.fainted:
             self._emit("FAINT", side=foe.side, actor=foe.name, detail=f"by {me.name} {move.name}")
+        if move.name in RECOIL:
+            num, den = RECOIL[move.name]
+            self._recoil(me, side, move, max(1, int(dealt * num / den + 0.5)))
+        for stat, change in SELF_DROPS.get(move.name, {}).items():
+            self._change_stage(me, stat, change, move=move.name)
         if move is STRUGGLE:
-            recoil = min(max(me.stats.hp // 4, 1), me.hp)
-            me.hp -= recoil
-            self._emit("DAMAGE", side=side, actor=me.name, target=me.name, move=move.name,
-                       damage=recoil, hp_after=me.hp, max_hp=me.stats.hp, detail="recoil")
-            if me.fainted:
-                self._emit("FAINT", side=side, actor=me.name, detail="recoil")
+            self._recoil(me, side, move, max(me.stats.hp // 4, 1))
+
+    def _recoil(self, me: Battler, side: SideId, move: Move, amount: int) -> None:
+        if me.fainted:
+            return
+        recoil = min(amount, me.hp)
+        me.hp -= recoil
+        self._emit("DAMAGE", side=side, actor=me.name, target=me.name, move=move.name,
+                   damage=recoil, hp_after=me.hp, max_hp=me.stats.hp, detail="recoil")
+        if me.fainted:
+            self._emit("FAINT", side=side, actor=me.name, detail="recoil")
+
+    def _change_stage(self, b: Battler, stat: str, change: int, *, move: str | None = None,
+                      source: Battler | None = None, ability: str | None = None) -> bool:
+        """Apply a stage change; emits STAT unless the stage is already at its limit."""
+        before = b.stages.get(stat, 0)
+        after = max(-6, min(6, before + change))
+        if after == before:
+            return False
+        b.stages[stat] = after
+        tail = f"; ability:{ability}" if ability else ""
+        self._emit("STAT", side=b.side, actor=b.name, move=move,
+                   target=source.name if source else None, detail=f"{stat}:{change:+d} -> {after:+d}{tail}")
+        return True
+
+    def _on_entry(self, entered: list[Battler]) -> None:
+        """Entry abilities, fastest first (ties: p1 first). Only Intimidate is modelled."""
+        for b in sorted(entered, key=lambda b: (-b.current.spe, b.side)):
+            if b.fainted or b.ability != ab.INTIMIDATE:
+                continue
+            foe = self.active[self._foe(b.side)]
+            if foe.fainted:
+                continue
+            if foe.ability in ab.INTIMIDATE_BLOCKERS:
+                self._emit("STAT", side=foe.side, actor=foe.name, target=b.name,
+                           detail=f"atk:blocked; ability:{foe.ability}")
+            elif foe.ability == ab.INTIMIDATE_REFLECT:
+                self._change_stage(b, "atk", -1, source=foe, ability=foe.ability)
+            elif foe.ability == ab.INTIMIDATE_INVERT:
+                self._change_stage(foe, "atk", +1, source=b, ability=foe.ability)
+            elif self._change_stage(foe, "atk", -1, source=b, ability=ab.INTIMIDATE) and foe.ability in ab.AFTER_DROP:
+                stat, change = ab.AFTER_DROP[foe.ability]
+                self._change_stage(foe, stat, change, source=b, ability=foe.ability)
 
     def _replace_fainted(self) -> None:
+        entered = []
         for side in ("p1", "p2"):
             if self.active[side].fainted:
                 nxt = next((b for b in self.teams[side] if not b.fainted), None)
                 if nxt:
                     self._send_out(nxt)
+                    entered.append(nxt)
+        self._on_entry(entered)
 
     def _stalemate(self) -> bool:
         """Neither active Pokémon has any attack that can hurt the other: nothing can ever change
@@ -213,6 +277,7 @@ class Battle:
     def run(self) -> BattleResult:
         self._send_out(self.active["p1"])
         self._send_out(self.active["p2"])
+        self._on_entry([self.active["p1"], self.active["p2"]])
         winner: SideId | None = None
         while True:
             if self._stalemate():

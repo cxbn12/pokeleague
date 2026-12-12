@@ -1,0 +1,197 @@
+{
+ "environment": {
+  "platform": "Linux aarch64",
+  "python": "3.12.16",
+  "visible_cpus": 2,
+  "cgroup_cpus": 2.0,
+  "cgroup_memory_gb": 4.0,
+  "in_container": true
+ },
+ "rows": [
+  {
+   "season": "s1",
+   "exit": 0,
+   "wall_s": 109.42,
+   "peak_mb_so_far": 40.6,
+   "within_limit": true,
+   "status": "ok",
+   "legal": true,
+   "method": "hill-climb",
+   "team": [
+    "pawmot",
+    "mimikyu-disguised",
+    "metang",
+    "hydreigon",
+    "haunter",
+    "rillaboom"
+   ],
+   "caps": ">550: 1/1, >500: 2/2, >450: 4/4",
+   "stages": {
+    "candidates": 0.0508,
+    "feasibility": 0.0003,
+    "scoring": 0.0267,
+    "search": 109.0875,
+    "final_check": 0.0001
+   },
+   "evals": 418,
+   "battles": 144288,
+   "start_fitness": 0.5138,
+   "fitness": 0.8079817708333333,
+   "first_legal_s": 0.078,
+   "as_expected": true
+  },
+  {
+   "season": "s2-cap0",
+   "exit": 0,
+   "wall_s": 110.13,
+   "peak_mb_so_far": 40.6,
+   "within_limit": true,
+   "status": "ok",
+   "legal": true,
+   "method": "hill-climb",
+   "team": [
+    "qwilfish",
+    "tauros",
+    "dugtrio",
+    "staraptor",
+    "krookodile",
+    "passimian"
+   ],
+   "caps": ">550: 0/0, >500: 1/2, >450: 4/4",
+   "stages": {
+    "candidates": 0.0501,
+    "feasibility": 0.0003,
+    "scoring": 0.0261,
+    "search": 109.802,
+    "final_check": 0.0001
+   },
+   "evals": 409,
+   "battles": 139824,
+   "start_fitness": 0.4026,
+   "fitness": 0.831884548611111,
+   "first_legal_s": 0.076,
+   "as_expected": true
+  },
+  {
+   "season": "s2-nodragon",
+   "exit": 0,
+   "wall_s": 109.5,
+   "peak_mb_so_far": 40.6,
+   "within_limit": true,
+   "status": "ok",
+   "legal": true,
+   "method": "hill-climb",
+   "team": [
+    "sneasel",
+    "pawmot",
+    "glimmora",
+    "gligar",
+    "mismagius",
+    "quaquaval"
+   ],
+   "caps": ">550: 0/1, >500: 2/2, >450: 4/4",
+   "stages": {
+    "candidates": 0.0469,
+    "feasibility": 0.0003,
+    "scoring": 0.0268,
+    "search": 109.1725,
+    "final_check": 0.0001
+   },
+   "evals": 460,
+   "battles": 151416,
+   "start_fitness": 0.6113,
+   "fitness": 0.8127178819444444,
+   "first_legal_s": 0.074,
+   "as_expected": true
+  },
+  {
+   "season": "s2-tight",
+   "exit": 0,
+   "wall_s": 109.44,
+   "peak_mb_so_far": 41.8,
+   "within_limit": true,
+   "status": "ok",
+   "legal": true,
+   "method": "hill-climb",
+   "team": [
+    "wigglytuff",
+    "gengar",
+    "squawkabilly-green-plumage",
+    "hakamo-o",
+    "sandslash",
+    "heracross"
+   ],
+   "caps": ">550: 0/1, >500: 0/2, >450: 2/2",
+   "stages": {
+    "candidates": 0.0388,
+    "feasibility": 0.0003,
+    "scoring": 0.0206,
+    "search": 109.0972,
+    "final_check": 0.0005
+   },
+   "evals": 436,
+   "battles": 140976,
+   "start_fitness": 0.3883,
+   "fitness": 0.6241197916666666,
+   "first_legal_s": 0.06,
+   "as_expected": true
+  },
+  {
+   "season": "s2-typecap",
+   "exit": 0,
+   "wall_s": 109.84,
+   "peak_mb_so_far": 43.7,
+   "within_limit": true,
+   "status": "ok",
+   "legal": true,
+   "method": "hill-climb",
+   "team": [
+    "zebstrika",
+    "dachsbun",
+    "tauros",
+    "hydreigon",
+    "pignite",
+    "misdreavus"
+   ],
+   "caps": ">550: 1/1, >500: 1/2, >450: 4/4",
+   "stages": {
+    "candidates": 0.0505,
+    "feasibility": 0.0006,
+    "scoring": 0.0264,
+    "search": 109.4449,
+    "final_check": 0.0006
+   },
+   "evals": 359,
+   "battles": 133848,
+   "start_fitness": 0.5138,
+   "fitness": 0.785171875,
+   "first_legal_s": 0.077,
+   "as_expected": true
+  },
+  {
+   "season": "s2-infeasible",
+   "exit": 1,
+   "wall_s": 0.33,
+   "peak_mb_so_far": 46.1,
+   "within_limit": true,
+   "status": "infeasible",
+   "legal": null,
+   "reason": "S2: infeasible \u2014 no legal team exists: ruled out before searching (not enough room under the type limit, BST caps or total)",
+   "as_expected": true
+  }
+ ],
+ "live_change": {
+  "team": [
+   "pawmot",
+   "mimikyu-disguised",
+   "metang",
+   "hydreigon",
+   "haunter",
+   "rillaboom"
+  ],
+  "legal": false,
+  "violations": [
+   "BST_CAP: 1 member has BST over 550 (max 0): hydreigon"
+  ]
+ }
+}

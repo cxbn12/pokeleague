@@ -1,0 +1,74 @@
+{
+ "name": "hand-paradox-2",
+ "style": "paradox",
+ "generated": false,
+ "description": "Hand-written: two Paradox Pokémon (banned for entrants) with strong Gen IX attackers.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "iron-valiant",
+   "ability": "quark-drive",
+   "moves": [
+    "moonblast",
+    "close-combat",
+    "psychic",
+    "shadow-ball"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "great-tusk",
+   "ability": "protosynthesis",
+   "moves": [
+    "headlong-rush",
+    "close-combat",
+    "ice-spinner",
+    "knock-off"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "meowscarada",
+   "ability": "protean",
+   "moves": [
+    "flower-trick",
+    "knock-off",
+    "u-turn",
+    "play-rough"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "baxcalibur",
+   "ability": "thermal-exchange",
+   "moves": [
+    "icicle-crash",
+    "earthquake",
+    "ice-shard",
+    "crunch"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "annihilape",
+   "ability": "defiant",
+   "moves": [
+    "close-combat",
+    "drain-punch",
+    "gunk-shot",
+    "stone-edge"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "skeledirge",
+   "ability": "unaware",
+   "moves": [
+    "torch-song",
+    "shadow-ball",
+    "earth-power",
+    "flamethrower"
+   ]
+  }
+ ]
+}

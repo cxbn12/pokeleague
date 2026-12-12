@@ -1,0 +1,708 @@
+{
+ "season": "S1",
+ "rules_hash": "0dee9d1dd427b341",
+ "engine_version": "0.4.0",
+ "snapshot_version": "20261209T152027Z",
+ "team_file": "season1-team.json",
+ "games_per_opponent": 100,
+ "seed_base": 1000000,
+ "draw": "half a win",
+ "pools": {
+  "holdout": [
+   "gen-balanced-2",
+   "gen-bulky-2",
+   "gen-fast-2",
+   "gen-unrestricted-2",
+   "hand-paradox-2",
+   "hand-s1-legal-2"
+  ],
+  "optimization": [
+   "gen-balanced-1",
+   "gen-bulky-1",
+   "gen-fast-1",
+   "gen-random-01",
+   "gen-random-02",
+   "gen-random-03",
+   "gen-random-04",
+   "gen-random-05",
+   "gen-random-06",
+   "gen-random-07",
+   "gen-random-08",
+   "gen-random-09",
+   "gen-random-10",
+   "gen-random-11",
+   "gen-random-12",
+   "gen-unrestricted-1",
+   "hand-priority-1",
+   "hand-s1-legal-1"
+  ]
+ },
+ "results": {
+  "ours": {
+   "team": [
+    "pawmot",
+    "mimikyu-disguised",
+    "metang",
+    "hydreigon",
+    "haunter",
+    "rillaboom"
+   ],
+   "holdout": {
+    "win_rate": 0.355,
+    "ci95": [
+     0.3177,
+     0.3941
+    ],
+    "games": 600,
+    "per_opponent": {
+     "gen-balanced-2": {
+      "win_rate": 0.51,
+      "ci95": [
+       0.4135,
+       0.6058
+      ],
+      "games": 100
+     },
+     "gen-bulky-2": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-fast-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-unrestricted-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "hand-paradox-2": {
+      "win_rate": 0.01,
+      "ci95": [
+       0.0018,
+       0.0545
+      ],
+      "games": 100
+     },
+     "hand-s1-legal-2": {
+      "win_rate": 0.61,
+      "ci95": [
+       0.512,
+       0.6998
+      ],
+      "games": 100
+     }
+    }
+   },
+   "optimization": {
+    "win_rate": 0.805,
+    "ci95": [
+     0.7861,
+     0.8226
+    ],
+    "games": 1800,
+    "per_opponent": {
+     "gen-balanced-1": {
+      "win_rate": 0.88,
+      "ci95": [
+       0.8019,
+       0.93
+      ],
+      "games": 100
+     },
+     "gen-bulky-1": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-fast-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-01": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-02": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-03": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-04": {
+      "win_rate": 0.95,
+      "ci95": [
+       0.8882,
+       0.9785
+      ],
+      "games": 100
+     },
+     "gen-random-05": {
+      "win_rate": 0.96,
+      "ci95": [
+       0.9016,
+       0.9843
+      ],
+      "games": 100
+     },
+     "gen-random-06": {
+      "win_rate": 0.94,
+      "ci95": [
+       0.8752,
+       0.9722
+      ],
+      "games": 100
+     },
+     "gen-random-07": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-08": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-09": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-10": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-11": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-12": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-unrestricted-1": {
+      "win_rate": 0.02,
+      "ci95": [
+       0.0055,
+       0.07
+      ],
+      "games": 100
+     },
+     "hand-priority-1": {
+      "win_rate": 0.87,
+      "ci95": [
+       0.7902,
+       0.9224
+      ],
+      "games": 100
+     },
+     "hand-s1-legal-1": {
+      "win_rate": 0.87,
+      "ci95": [
+       0.7902,
+       0.9224
+      ],
+      "games": 100
+     }
+    }
+   }
+  },
+  "greedy": {
+   "team": [
+    "hydreigon",
+    "rillaboom",
+    "passimian",
+    "tauros",
+    "haunter",
+    "braixen"
+   ],
+   "holdout": {
+    "win_rate": 0.2292,
+    "ci95": [
+     0.1973,
+     0.2645
+    ],
+    "games": 600,
+    "per_opponent": {
+     "gen-balanced-2": {
+      "win_rate": 0.05,
+      "ci95": [
+       0.0215,
+       0.1118
+      ],
+      "games": 100
+     },
+     "gen-bulky-2": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-fast-2": {
+      "win_rate": 0.055,
+      "ci95": [
+       0.0246,
+       0.1183
+      ],
+      "games": 100
+     },
+     "gen-unrestricted-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "hand-paradox-2": {
+      "win_rate": 0.01,
+      "ci95": [
+       0.0018,
+       0.0545
+      ],
+      "games": 100
+     },
+     "hand-s1-legal-2": {
+      "win_rate": 0.26,
+      "ci95": [
+       0.184,
+       0.3537
+      ],
+      "games": 100
+     }
+    }
+   },
+   "optimization": {
+    "win_rate": 0.5489,
+    "ci95": [
+     0.5258,
+     0.5717
+    ],
+    "games": 1800,
+    "per_opponent": {
+     "gen-balanced-1": {
+      "win_rate": 0.15,
+      "ci95": [
+       0.0931,
+       0.2328
+      ],
+      "games": 100
+     },
+     "gen-bulky-1": {
+      "win_rate": 0.8,
+      "ci95": [
+       0.7112,
+       0.8666
+      ],
+      "games": 100
+     },
+     "gen-fast-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-01": {
+      "win_rate": 0.89,
+      "ci95": [
+       0.8137,
+       0.9375
+      ],
+      "games": 100
+     },
+     "gen-random-02": {
+      "win_rate": 0.75,
+      "ci95": [
+       0.657,
+       0.8245
+      ],
+      "games": 100
+     },
+     "gen-random-03": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-04": {
+      "win_rate": 0.98,
+      "ci95": [
+       0.93,
+       0.9945
+      ],
+      "games": 100
+     },
+     "gen-random-05": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-random-06": {
+      "win_rate": 0.03,
+      "ci95": [
+       0.0103,
+       0.0845
+      ],
+      "games": 100
+     },
+     "gen-random-07": {
+      "win_rate": 0.05,
+      "ci95": [
+       0.0215,
+       0.1118
+      ],
+      "games": 100
+     },
+     "gen-random-08": {
+      "win_rate": 0.04,
+      "ci95": [
+       0.0157,
+       0.0984
+      ],
+      "games": 100
+     },
+     "gen-random-09": {
+      "win_rate": 0.85,
+      "ci95": [
+       0.7672,
+       0.9069
+      ],
+      "games": 100
+     },
+     "gen-random-10": {
+      "win_rate": 0.09,
+      "ci95": [
+       0.0481,
+       0.1623
+      ],
+      "games": 100
+     },
+     "gen-random-11": {
+      "win_rate": 0.97,
+      "ci95": [
+       0.9155,
+       0.9897
+      ],
+      "games": 100
+     },
+     "gen-random-12": {
+      "win_rate": 1.0,
+      "ci95": [
+       0.963,
+       1.0
+      ],
+      "games": 100
+     },
+     "gen-unrestricted-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "hand-priority-1": {
+      "win_rate": 0.91,
+      "ci95": [
+       0.8377,
+       0.9519
+      ],
+      "games": 100
+     },
+     "hand-s1-legal-1": {
+      "win_rate": 0.37,
+      "ci95": [
+       0.2818,
+       0.4678
+      ],
+      "games": 100
+     }
+    }
+   }
+  },
+  "lowest-bst": {
+   "team": [
+    "sunkern",
+    "snom",
+    "azurill",
+    "kricketot",
+    "ralts",
+    "feebas"
+   ],
+   "holdout": {
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0064
+    ],
+    "games": 600,
+    "per_opponent": {
+     "gen-balanced-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-bulky-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-fast-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-unrestricted-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "hand-paradox-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "hand-s1-legal-2": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     }
+    }
+   },
+   "optimization": {
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0021
+    ],
+    "games": 1800,
+    "per_opponent": {
+     "gen-balanced-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-bulky-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-fast-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-01": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-02": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-03": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-04": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-05": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-06": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-07": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-08": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-09": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-10": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-11": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-random-12": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "gen-unrestricted-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "hand-priority-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     },
+     "hand-s1-legal-1": {
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.037
+      ],
+      "games": 100
+     }
+    }
+   }
+  }
+ }
+}

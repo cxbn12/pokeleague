@@ -1,0 +1,125 @@
+{
+ "season": "S1",
+ "status": "ok",
+ "method": "hill-climb",
+ "reason": "",
+ "engine_version": "0.4.0",
+ "total_s": 109.403,
+ "timings": {
+  "total_s": 109.3853,
+  "budget_s": 110.0,
+  "expired": false,
+  "stages": {
+   "candidates": 0.0558,
+   "feasibility": 0.0003,
+   "scoring": 0.0269,
+   "search": 109.302,
+   "final_check": 0.0002
+  }
+ },
+ "team": [
+  "pawmot",
+  "mimikyu-disguised",
+  "metang",
+  "hydreigon",
+  "haunter",
+  "rillaboom"
+ ],
+ "opponents": [
+  "gen-balanced-1",
+  "gen-bulky-1",
+  "gen-fast-1",
+  "gen-random-01",
+  "gen-random-02",
+  "gen-random-03",
+  "gen-random-04",
+  "gen-random-05",
+  "gen-random-06",
+  "gen-random-07",
+  "gen-random-08",
+  "gen-random-09",
+  "gen-random-10",
+  "gen-random-11",
+  "gen-random-12",
+  "gen-unrestricted-1",
+  "hand-priority-1",
+  "hand-s1-legal-1"
+ ],
+ "start_fitness": 0.5138,
+ "fitness": 0.8079817708333333,
+ "win_rate": 0.8068576388888888,
+ "games": 1152,
+ "per_opponent": {
+  "gen-balanced-1": 0.84375,
+  "gen-bulky-1": 1.0,
+  "gen-fast-1": 0.0,
+  "gen-random-01": 1.0,
+  "gen-random-02": 0.984375,
+  "gen-random-03": 1.0,
+  "gen-random-04": 0.96875,
+  "gen-random-05": 0.890625,
+  "gen-random-06": 1.0,
+  "gen-random-07": 0.0,
+  "gen-random-08": 0.984375,
+  "gen-random-09": 1.0,
+  "gen-random-10": 1.0,
+  "gen-random-11": 1.0,
+  "gen-random-12": 1.0,
+  "gen-unrestricted-1": 0.0,
+  "hand-priority-1": 0.890625,
+  "hand-s1-legal-1": 0.9609375
+ },
+ "evals": 417,
+ "battles": 143136,
+ "games_per_opponent": 64,
+ "accepted": [
+  {
+   "eval": 2,
+   "change": "order: tauros > rillaboom > passimian > hydreigon > haunter > braixen",
+   "fitness": 0.6675,
+   "games_per_opponent": 4
+  },
+  {
+   "eval": 10,
+   "change": "order: tauros > rillaboom > braixen > hydreigon > haunter > passimian",
+   "fitness": 0.695,
+   "games_per_opponent": 4
+  },
+  {
+   "eval": 18,
+   "change": "swap braixen -> venomoth",
+   "fitness": 0.7371,
+   "games_per_opponent": 4
+  },
+  {
+   "eval": 48,
+   "change": "swap tauros -> pawmot",
+   "fitness": 0.7373,
+   "games_per_opponent": 4
+  },
+  {
+   "eval": 61,
+   "change": "swap passimian -> seadra",
+   "fitness": 0.7373,
+   "games_per_opponent": 4
+  },
+  {
+   "eval": 64,
+   "change": "order: pawmot > seadra > venomoth > hydreigon > haunter > rillaboom",
+   "fitness": 0.7646,
+   "games_per_opponent": 4
+  },
+  {
+   "eval": 112,
+   "change": "swap seadra -> mimikyu-disguised",
+   "fitness": 0.7789,
+   "games_per_opponent": 4
+  },
+  {
+   "eval": 114,
+   "change": "swap venomoth -> metang",
+   "fitness": 0.8206,
+   "games_per_opponent": 4
+  }
+ ]
+}

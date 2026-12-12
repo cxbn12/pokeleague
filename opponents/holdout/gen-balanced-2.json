@@ -1,0 +1,74 @@
+{
+ "name": "gen-balanced-2",
+ "style": "balanced",
+ "generated": true,
+ "description": "Greedy best team score: type coverage, few shared weaknesses, physical/special mix.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "sneasler",
+   "ability": "pressure",
+   "moves": [
+    "close-combat",
+    "gunk-shot",
+    "throat-chop",
+    "x-scissor"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "floatzel",
+   "ability": "swift-swim",
+   "moves": [
+    "wave-crash",
+    "double-edge",
+    "crunch",
+    "ice-spinner"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "annihilape",
+   "ability": "vital-spirit",
+   "moves": [
+    "close-combat",
+    "double-edge",
+    "shadow-claw",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "baxcalibur",
+   "ability": "thermal-exchange",
+   "moves": [
+    "glaive-rush",
+    "double-edge",
+    "icicle-crash",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "chandelure",
+   "ability": "flash-fire",
+   "moves": [
+    "overheat",
+    "shadow-ball",
+    "energy-ball",
+    "psychic"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "ursaluna",
+   "ability": "guts",
+   "moves": [
+    "double-edge",
+    "headlong-rush",
+    "close-combat",
+    "gunk-shot"
+   ]
+  }
+ ]
+}

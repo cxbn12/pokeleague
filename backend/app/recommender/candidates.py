@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from app.battle.moves import UNMODELED_MOVES
+from app.battle.moves import HARMFUL_ABILITIES, UNMODELED_MOVES
 from app.rules.config import Season
 from app.rules.dex import Dex, Mon, Move
 
@@ -76,8 +76,10 @@ def pick_moves(mon: Mon, attacks: list[Move], k: int) -> tuple[str, ...]:
 
 
 def pick_ability(mon: Mon, season: Season) -> str | None:
-    """First regular ability by slot, then hidden; skipping banned ones."""
-    return next((a for a in mon.ability_order if a not in season.bans.abilities), None)
+    """First regular ability by slot, then hidden; skipping banned ones and ones that only hurt
+    the holder in ways our engine does not simulate (Truant, Slow Start, ...)."""
+    return next((a for a in mon.ability_order
+                 if a not in season.bans.abilities and a not in HARMFUL_ABILITIES), None)
 
 
 def candidates(season: Season, dex: Dex) -> list[Candidate]:

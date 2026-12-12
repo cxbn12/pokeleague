@@ -163,6 +163,27 @@ def _immunity(n: _Narrator) -> list[dict]:
     return out
 
 
+def _intimidate(n: _Narrator) -> list[dict]:
+    """One line per side whose Attack Intimidate lowered (turn 0 = before the first move)."""
+    out = []
+    for side in (n.me, "p2" if n.me == "p1" else "p1"):
+        hits = [e for e in n.r.events if e.kind == "STAT" and e.side == side
+                and (e.detail or "").endswith("; ability:intimidate")]
+        if not hits:
+            continue
+        foe = "p2" if side == "p1" else "p1"
+        items = [f"{pretty(e.target)} on {pretty(e.actor)} "
+                 + ("at the start" if e.turn == 0 else f"on turn {e.turn}") for e in hits[:MAX_LISTED]]
+        more = f", and {len(hits) - MAX_LISTED} more" if len(hits) > MAX_LISTED else ""
+        times = "once" if len(hits) == 1 else "twice" if len(hits) == 2 else f"{len(hits)} times"
+        turns = [e.turn for e in hits]
+        out.append({"kind": "intimidate",
+                    "text": (f"{n.whose(foe).capitalize()} Intimidate lowered {n.whose(side)} Attack {times}: "
+                             + "; ".join(items) + more + "."),
+                    "turns": turns})
+    return out
+
+
 def explain(result: BattleResult, perspective: SideId = "p1") -> list[dict]:
     n = _Narrator(result, perspective)
     lines = [_outcome(n)]
@@ -170,6 +191,7 @@ def explain(result: BattleResult, perspective: SideId = "p1") -> list[dict]:
         lines.append(ko)
     lines += _super_effective(n)
     lines += _immunity(n)
+    lines += _intimidate(n)
     return lines
 
 

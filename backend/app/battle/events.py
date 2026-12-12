@@ -5,7 +5,12 @@ Schema (JSON, fields that are None are omitted):
                  effectiveness?, detail?}
   BattleResult  {winner: "p1"|"p2"|null, turns, seed, engine_version, team_sizes: {p1, p2},
                  summary: [{kind, text, turns}], events: [Event]}
-kind: SEND_OUT, MOVE, MISS, DAMAGE, IMMUNE, FAINT, TURN_CAP, WIN. Turn 0 holds the leads' SEND_OUT.
+kind: SEND_OUT, MOVE, MISS, DAMAGE, IMMUNE, STAT, FAINT, TURN_CAP, WIN.
+STAT is a stat-stage change on the actor; detail is "<stat>:<change> -> <new stage>", e.g.
+"spa:-2 -> -4" after a second Draco Meteor. A change caused by an ability names it and, as
+target, the Pokémon it came from: "atk:-1 -> -1; ability:intimidate" (target = the Intimidate
+user); "atk:blocked; ability:clear-body" when an ability stops the drop. Turn 0 holds the leads'
+SEND_OUT and their Intimidate.
 A battle is fully determined by (teams, policies, seed, engine_version); tests/golden pins one.
 """
 
@@ -14,7 +19,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Literal
 
-EventKind = Literal["SEND_OUT", "MOVE", "MISS", "DAMAGE", "IMMUNE", "FAINT", "TURN_CAP", "WIN"]
+EventKind = Literal["SEND_OUT", "MOVE", "MISS", "DAMAGE", "IMMUNE", "STAT", "FAINT", "TURN_CAP", "WIN"]
 SideId = Literal["p1", "p2"]
 EVENT_KINDS = frozenset(EventKind.__args__)
 

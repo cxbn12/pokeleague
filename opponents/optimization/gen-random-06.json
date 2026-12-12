@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-06",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 6); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "espeon",
+   "ability": "synchronize",
+   "moves": [
+    "psychic",
+    "hyper-voice",
+    "alluring-voice",
+    "power-gem"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "espathra",
+   "ability": "opportunist",
+   "moves": [
+    "psychic",
+    "energy-ball",
+    "hyper-voice",
+    "dazzling-gleam"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "houndoom",
+   "ability": "early-bird",
+   "moves": [
+    "overheat",
+    "dark-pulse",
+    "double-edge",
+    "sludge-bomb"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "magmortar",
+   "ability": "flame-body",
+   "moves": [
+    "overheat",
+    "double-edge",
+    "psychic",
+    "thunderbolt"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "armarouge",
+   "ability": "flash-fire",
+   "moves": [
+    "armor-cannon",
+    "psychic",
+    "energy-ball",
+    "dragon-pulse"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "slowbro",
+   "ability": "oblivious",
+   "moves": [
+    "psychic",
+    "surf",
+    "fire-blast",
+    "ice-beam"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "name": "gen-bulky-2",
+ "style": "bulky",
+ "generated": true,
+ "description": "Top HP x defences among fully evolved non-legendary Pokémon.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "mandibuzz",
+   "ability": "big-pecks",
+   "moves": [
+    "brave-bird",
+    "double-edge",
+    "throat-chop",
+    "heat-wave"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "lapras",
+   "ability": "water-absorb",
+   "moves": [
+    "ice-beam",
+    "sparkling-aria",
+    "double-edge",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "probopass",
+   "ability": "sturdy",
+   "moves": [
+    "flash-cannon",
+    "power-gem",
+    "earth-power",
+    "thunderbolt"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "garganacl",
+   "ability": "purifying-salt",
+   "moves": [
+    "double-edge",
+    "stone-edge",
+    "earthquake",
+    "hammer-arm"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "bastiodon",
+   "ability": "sturdy",
+   "moves": [
+    "double-edge",
+    "iron-head",
+    "stone-edge",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "avalugg",
+   "ability": "own-tempo",
+   "moves": [
+    "double-edge",
+    "ice-spinner",
+    "earthquake",
+    "crunch"
+   ]
+  }
+ ]
+}

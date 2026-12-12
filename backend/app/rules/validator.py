@@ -147,7 +147,8 @@ def validate(team: Team, season: Season, dex: Dex,
         ok = len(over) <= cap.max
         caps.append(CapCount(gt=cap.gt, max=cap.max, count=len(over), members=over, ok=ok))
         if not ok:
-            add("BST_CAP", None, f"{len(over)} members have BST over {cap.gt} (max {cap.max}): {', '.join(over)}")
+            who = "1 member has" if len(over) == 1 else f"{len(over)} members have"
+            add("BST_CAP", None, f"{who} BST over {cap.gt} (max {cap.max}): {', '.join(over)}")
 
     total_max = season.limits.total_bst_max
     if total_max is not None:

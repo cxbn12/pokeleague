@@ -1,0 +1,74 @@
+{
+ "name": "hand-s1-legal-1",
+ "style": "s1-legal",
+ "generated": false,
+ "description": "Hand-written: a strong team that is legal under the S1 rules, like a real entrant's.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "dragapult",
+   "ability": "clear-body",
+   "moves": [
+    "dragon-darts",
+    "shadow-ball",
+    "draco-meteor",
+    "u-turn"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "gardevoir",
+   "ability": "trace",
+   "moves": [
+    "moonblast",
+    "psychic",
+    "shadow-ball",
+    "mystical-fire"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "toxicroak",
+   "ability": "dry-skin",
+   "moves": [
+    "drain-punch",
+    "gunk-shot",
+    "earthquake",
+    "sucker-punch"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "amoonguss",
+   "ability": "regenerator",
+   "moves": [
+    "giga-drain",
+    "sludge-bomb",
+    "clear-smog",
+    "grass-knot"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "dugtrio",
+   "ability": "arena-trap",
+   "moves": [
+    "earthquake",
+    "stone-edge",
+    "sucker-punch",
+    "rock-slide"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "sneasel",
+   "ability": "inner-focus",
+   "moves": [
+    "ice-shard",
+    "ice-punch",
+    "brick-break",
+    "throat-chop"
+   ]
+  }
+ ]
+}

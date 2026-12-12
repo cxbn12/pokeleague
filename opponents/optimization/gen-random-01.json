@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-01",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 1); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "floatzel",
+   "ability": "swift-swim",
+   "moves": [
+    "wave-crash",
+    "double-edge",
+    "crunch",
+    "ice-spinner"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "gothitelle",
+   "ability": "frisk",
+   "moves": [
+    "psychic",
+    "energy-ball",
+    "thunderbolt",
+    "focus-blast"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "swampert",
+   "ability": "torrent",
+   "moves": [
+    "earthquake",
+    "liquidation",
+    "double-edge",
+    "hammer-arm"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "toucannon",
+   "ability": "keen-eye",
+   "moves": [
+    "brave-bird",
+    "take-down",
+    "gunk-shot",
+    "seed-bomb"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "rhyperior",
+   "ability": "lightning-rod",
+   "moves": [
+    "earthquake",
+    "double-edge",
+    "stone-edge",
+    "megahorn"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "slowking",
+   "ability": "oblivious",
+   "moves": [
+    "psychic",
+    "surf",
+    "fire-blast",
+    "ice-beam"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "name": "gen-fast-1",
+ "style": "fast",
+ "generated": true,
+ "description": "Top Speed x expected damage among fully evolved non-legendary Pokémon.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "dragapult",
+   "ability": "clear-body",
+   "moves": [
+    "draco-meteor",
+    "double-edge",
+    "shadow-ball",
+    "psychic-fangs"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "sneasler",
+   "ability": "pressure",
+   "moves": [
+    "close-combat",
+    "gunk-shot",
+    "throat-chop",
+    "x-scissor"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "cinderace",
+   "ability": "blaze",
+   "moves": [
+    "flare-blitz",
+    "double-edge",
+    "gunk-shot",
+    "iron-head"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "mienshao",
+   "ability": "inner-focus",
+   "moves": [
+    "close-combat",
+    "double-edge",
+    "ice-spinner",
+    "poison-jab"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "volcarona",
+   "ability": "flame-body",
+   "moves": [
+    "overheat",
+    "bug-buzz",
+    "psychic",
+    "tera-blast"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "baxcalibur",
+   "ability": "thermal-exchange",
+   "moves": [
+    "glaive-rush",
+    "double-edge",
+    "icicle-crash",
+    "earthquake"
+   ]
+  }
+ ]
+}

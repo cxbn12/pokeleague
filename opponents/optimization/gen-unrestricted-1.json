@@ -1,0 +1,74 @@
+{
+ "name": "gen-unrestricted-1",
+ "style": "unrestricted",
+ "generated": true,
+ "description": "Two legendary/mythical/paradox/ultra beast members plus four top-scored others.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "miraidon",
+   "ability": "hadron-engine",
+   "moves": [
+    "draco-meteor",
+    "electro-drift",
+    "overheat",
+    "dazzling-gleam"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "mewtwo",
+   "ability": "pressure",
+   "moves": [
+    "psystrike",
+    "fire-blast",
+    "earth-power",
+    "energy-ball"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "hydreigon",
+   "ability": "levitate",
+   "moves": [
+    "draco-meteor",
+    "dark-pulse",
+    "fire-blast",
+    "earth-power"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "annihilape",
+   "ability": "vital-spirit",
+   "moves": [
+    "close-combat",
+    "double-edge",
+    "shadow-claw",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "baxcalibur",
+   "ability": "thermal-exchange",
+   "moves": [
+    "glaive-rush",
+    "double-edge",
+    "icicle-crash",
+    "earthquake"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "gholdengo",
+   "ability": "good-as-gold",
+   "moves": [
+    "make-it-rain",
+    "shadow-ball",
+    "psychic",
+    "thunderbolt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "name": "gen-random-12",
+ "style": "random",
+ "generated": true,
+ "description": "Six random fully evolved non-legendary Pokémon (seed 11, team 12); widens the optimisation pool against overfitting.",
+ "team": [
+  {
+   "slot": 1,
+   "pokemon": "swanna",
+   "ability": "keen-eye",
+   "moves": [
+    "brave-bird",
+    "surf",
+    "double-edge",
+    "ice-beam"
+   ]
+  },
+  {
+   "slot": 2,
+   "pokemon": "basculegion-male",
+   "ability": "swift-swim",
+   "moves": [
+    "wave-crash",
+    "double-edge",
+    "head-smash",
+    "shadow-ball"
+   ]
+  },
+  {
+   "slot": 3,
+   "pokemon": "toxtricity-amped",
+   "ability": "punk-rock",
+   "moves": [
+    "sludge-wave",
+    "boomburst",
+    "thunderbolt",
+    "psychic-noise"
+   ]
+  },
+  {
+   "slot": 4,
+   "pokemon": "bellossom",
+   "ability": "chlorophyll",
+   "moves": [
+    "leaf-storm",
+    "moonblast",
+    "pollen-puff",
+    "sludge-bomb"
+   ]
+  },
+  {
+   "slot": 5,
+   "pokemon": "dondozo",
+   "ability": "unaware",
+   "moves": [
+    "wave-crash",
+    "double-edge",
+    "earthquake",
+    "crunch"
+   ]
+  },
+  {
+   "slot": 6,
+   "pokemon": "coalossal",
+   "ability": "steam-engine",
+   "moves": [
+    "flare-blitz",
+    "power-gem",
+    "earthquake",
+    "body-slam"
+   ]
+  }
+ ]
+}
