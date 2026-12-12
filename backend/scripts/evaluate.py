@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -31,26 +30,10 @@ from app.recommender.candidates import Candidate, candidates
 from app.recommender.deadline import Deadline
 from app.recommender.feasibility import first_legal_team
 from app.recommender.search import Opponent, evaluate, load_opponents, recommend
+from app.recommender.uncertainty import EVAL_SEED_BASE, Z95, rate_cell, wilson  # noqa: F401 (re-exported)
 from app.rules.validator import Team, validate
 
-EVAL_SEED_BASE = 1_000_000
-Z95 = 1.959964
-
-
-def wilson(wins: float, n: int, z: float = Z95) -> tuple[float, float]:
-    """95% Wilson score interval for a win rate (draws counted as half a win)."""
-    if n == 0:
-        return (0.0, 1.0)
-    p = wins / n
-    denom = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / denom
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
-    return (max(0.0, centre - half), min(1.0, centre + half))
-
-
-def _cell(rate: float, n: int) -> dict:
-    lo, hi = wilson(rate * n, n)
-    return {"win_rate": round(rate, 4), "ci95": [round(lo, 4), round(hi, 4)], "games": n}
+_cell = rate_cell
 
 
 def evaluate_team(members, pools: dict[str, list[Opponent]], season, dex, games: int) -> dict:
