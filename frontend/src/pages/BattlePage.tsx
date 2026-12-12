@@ -37,8 +37,10 @@ export default function BattlePage() {
       {members.length < TEAM_SIZE && (
         <p className="notice">Your team has {members.length} of {TEAM_SIZE} members; battles still run, league runs need a legal team.</p>
       )}
-      <SingleBattle opponents={opponents.data ?? []} team={team} seasonId={seasonId} />
-      <LeagueRunPanel team={team} seasonId={seasonId} label={label} />
+      <div className="battle-grid">
+        <SingleBattle opponents={opponents.data ?? []} team={team} seasonId={seasonId} />
+        <LeagueRunPanel team={team} seasonId={seasonId} label={label} />
+      </div>
     </section>
   );
 }

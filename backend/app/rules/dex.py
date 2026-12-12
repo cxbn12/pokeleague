@@ -7,6 +7,7 @@ Loads the small tables once (about 1,400 Pokémon, 850 moves) and resolves learn
 from __future__ import annotations
 
 import sqlite3
+import threading
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -47,6 +48,11 @@ class Move:
 class Dex:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
+        # The API shares one Dex, and so one connection, across its request threads. sqlite3
+        # connections must not run two queries at once, and learnsets are cached for the life
+        # of the process, so every query after start-up goes through this lock.
+        self.lock = threading.RLock()
+        self._default_of: dict[str, str] | None = None
         abilities: dict[int, list[str]] = {}
         for r in conn.execute(
             "SELECT pokemon_id, ability FROM pokemon_ability ORDER BY pokemon_id, is_hidden, slot"
@@ -84,15 +90,26 @@ class Dex:
     def mon(self, name: str) -> Mon | None:
         return self.mons.get(name)
 
+    def lookup(self, name: str) -> Mon | None:
+        """A Pokémon by its exact name, else a species name resolved to its default form, so
+        "mimikyu" finds "mimikyu-disguised". For browsing only: teams use exact names."""
+        name = name.strip().lower()
+        if name in self.mons:
+            return self.mons[name]
+        if self._default_of is None:
+            self._default_of = {m.species: m.name for m in self.mons.values() if m.is_default}
+        return self.mons.get(self._default_of.get(name, ""))
+
     def learnable(self, mon: Mon, rules: LearnsetRules) -> frozenset[str]:
         """Move names the Pokémon may use under the season's learnset rules."""
         return self._learnable(mon.id, rules.version_group, rules.policy)
 
     @lru_cache(maxsize=None)
     def _learnable(self, pokemon_id: int, version_group: str, policy: str) -> frozenset[str]:
-        rows = self.conn.execute(
-            "SELECT DISTINCT move_id, version_group FROM learnset WHERE pokemon_id = ?", (pokemon_id,)
-        ).fetchall()
+        with self.lock:
+            rows = self.conn.execute(
+                "SELECT DISTINCT move_id, version_group FROM learnset WHERE pokemon_id = ?", (pokemon_id,)
+            ).fetchall()
         by_vg: dict[str, set[int]] = {}
         for move_id, vg in rows:
             by_vg.setdefault(vg, set()).add(move_id)

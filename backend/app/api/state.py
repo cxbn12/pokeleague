@@ -64,7 +64,8 @@ class Seasons:
             hit = self._cache.get(str(path))
             if hit and hit[0] == mtime:
                 return hit[1]
-            season = load_season(path, self.dex.conn)
+            with self.dex.lock:                     # the connection is shared with request threads
+                season = load_season(path, self.dex.conn)
             self._cache[str(path)] = (mtime, season)
             return season
 

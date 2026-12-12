@@ -80,130 +80,134 @@ export default function SearchPage() {
         />
       </header>
 
-      <fieldset className="chips" aria-label="Types">
-        <legend>
-          Type <span className="muted">(up to {MAX_TYPES})</span>
-        </legend>
-        {(types.data ?? []).map((t) => (
-          <button
-            key={t}
-            type="button"
-            className={`chip type-${t}${selected.includes(t) ? " on" : ""}`}
-            aria-pressed={selected.includes(t)}
-            onClick={() => toggleType(t)}
-          >
-            {t}
-          </button>
-        ))}
-      </fieldset>
-
-      <label className="field">
-        <span>
-          Min Speed <strong>{minSpeed > 0 ? minSpeed : "any"}</strong>
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={200}
-          step={5}
-          value={minSpeed}
-          aria-label="Minimum Speed"
-          onChange={(e) => update({ min_speed: e.target.value === "0" ? null : e.target.value })}
-        />
-      </label>
-
-      <div className="row">
-        <label className="switch">
-          <input
-            type="checkbox"
-            checked={params.get("eligible") === "1"}
-            onChange={(e) => update({ eligible: e.target.checked ? "1" : null })}
-          />
-          <span>Only eligible in {season}</span>
-        </label>
-        <select
-          aria-label="Sort"
-          value={params.get("sort") ?? "relevance"}
-          onChange={(e) => update({ sort: e.target.value === "relevance" ? null : e.target.value })}
-        >
-          {SORTS.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
+      <div className="filters">
+        <fieldset className="chips" aria-label="Types">
+          <legend>
+            Type <span className="muted">(up to {MAX_TYPES})</span>
+          </legend>
+          {(types.data ?? []).map((t) => (
+            <button
+              key={t}
+              type="button"
+              className={`chip type-${t}${selected.includes(t) ? " on" : ""}`}
+              aria-pressed={selected.includes(t)}
+              onClick={() => toggleType(t)}
+            >
+              {t}
+            </button>
           ))}
-        </select>
+        </fieldset>
+
+        <label className="field">
+          <span>
+            Min Speed <strong>{minSpeed > 0 ? minSpeed : "any"}</strong>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={200}
+            step={5}
+            value={minSpeed}
+            aria-label="Minimum Speed"
+            onChange={(e) => update({ min_speed: e.target.value === "0" ? null : e.target.value })}
+          />
+        </label>
+
+        <div className="row">
+          <label className="switch">
+            <input
+              type="checkbox"
+              checked={params.get("eligible") === "1"}
+              onChange={(e) => update({ eligible: e.target.checked ? "1" : null })}
+            />
+            <span>Only eligible in {season}</span>
+          </label>
+          <select
+            aria-label="Sort"
+            value={params.get("sort") ?? "relevance"}
+            onChange={(e) => update({ sort: e.target.value === "relevance" ? null : e.target.value })}
+          >
+            {SORTS.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <details
+          className="advanced"
+          open={advancedOpen}
+          onToggle={(e) => setAdvancedOpen((e.target as HTMLDetailsElement).open)}
+        >
+          <summary>Advanced</summary>
+          <label className="field">
+            <span>Learns move</span>
+            <input
+              placeholder="e.g. Earthquake"
+              value={params.get("move") ?? ""}
+              onChange={(e) => update({ move: e.target.value })}
+            />
+          </label>
+          <label className="field">
+            <span>Has ability</span>
+            <input
+              placeholder="e.g. Intimidate"
+              value={params.get("ability") ?? ""}
+              onChange={(e) => update({ ability: e.target.value })}
+            />
+          </label>
+          <div className="row">
+            <label className="field">
+              <span>BST from</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                value={params.get("bst_min") ?? ""}
+                onChange={(e) => update({ bst_min: e.target.value })}
+              />
+            </label>
+            <label className="field">
+              <span>to</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                value={params.get("bst_max") ?? ""}
+                onChange={(e) => update({ bst_max: e.target.value })}
+              />
+            </label>
+          </div>
+        </details>
       </div>
 
-      <details
-        className="advanced"
-        open={advancedOpen}
-        onToggle={(e) => setAdvancedOpen((e.target as HTMLDetailsElement).open)}
-      >
-        <summary>Advanced</summary>
-        <label className="field">
-          <span>Learns move</span>
-          <input
-            placeholder="e.g. Earthquake"
-            value={params.get("move") ?? ""}
-            onChange={(e) => update({ move: e.target.value })}
-          />
-        </label>
-        <label className="field">
-          <span>Has ability</span>
-          <input
-            placeholder="e.g. Intimidate"
-            value={params.get("ability") ?? ""}
-            onChange={(e) => update({ ability: e.target.value })}
-          />
-        </label>
-        <div className="row">
-          <label className="field">
-            <span>BST from</span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              value={params.get("bst_min") ?? ""}
-              onChange={(e) => update({ bst_min: e.target.value })}
-            />
-          </label>
-          <label className="field">
-            <span>to</span>
-            <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              value={params.get("bst_max") ?? ""}
-              onChange={(e) => update({ bst_max: e.target.value })}
-            />
-          </label>
-        </div>
-      </details>
-
-      {results.error && (
-        <p className="error" role="alert">
-          {results.error.message}
+      <div className="search-results">
+        {results.error && (
+          <p className="error" role="alert">
+            {results.error.message}
+          </p>
+        )}
+        <p className="count" aria-live="polite">
+          {data ? `${data.total} Pokémon` : "Searching…"}
+          {results.loading && data && <span className="muted"> · updating</span>}
         </p>
-      )}
-      <p className="count" aria-live="polite">
-        {data ? `${data.total} Pokémon` : "Searching…"}
-        {results.loading && data && <span className="muted"> · updating</span>}
-      </p>
-      <ul className="results">
-        {data?.items.map((p) => (
-          <ResultCard key={p.name} p={p} season={season} />
-        ))}
-      </ul>
-      {data && data.items.length < data.total && (
-        <button
-          type="button"
-          className="more"
-          onClick={() => update({ limit: String(Math.min((query.limit ?? PAGE) + PAGE, 200)) })}
-          disabled={(query.limit ?? PAGE) >= 200}
-        >
-          Show more
-        </button>
-      )}
+        <ul className="results">
+          {data?.items.map((p) => (
+            <ResultCard key={p.name} p={p} season={season} />
+          ))}
+        </ul>
+        {data && data.items.length < data.total && (
+          <button
+            type="button"
+            className="more"
+            onClick={() => update({ limit: String(Math.min((query.limit ?? PAGE) + PAGE, 200)) })}
+            disabled={(query.limit ?? PAGE) >= 200}
+          >
+            Show more
+          </button>
+        )}
+      </div>
     </section>
   );
 }

@@ -49,61 +49,65 @@ export default function TeamPage() {
     <section className="team">
       <h1>Team builder</h1>
 
-      <label className="field">
-        <span>Season rules</span>
-        <select
-          value={seasonId}
-          onChange={(e) => dispatch({ type: "season", seasonId: e.target.value })}
-          aria-label="Season rules"
-        >
-          {(seasons.data?.seasons ?? []).map((s) => (
-            <option key={s.id} value={s.id} disabled={!!s.error}>
-              {s.id}
-              {s.id === seasons.data?.current ? " (current)" : ""}
-              {s.error ? " — invalid file" : ""}
-            </option>
+      <div className="team-grid">
+        <div className="team-side">
+          <label className="field">
+            <span>Season rules</span>
+            <select
+              value={seasonId}
+              onChange={(e) => dispatch({ type: "season", seasonId: e.target.value })}
+              aria-label="Season rules"
+            >
+              {(seasons.data?.seasons ?? []).map((s) => (
+                <option key={s.id} value={s.id} disabled={!!s.error}>
+                  {s.id}
+                  {s.id === seasons.data?.current ? " (current)" : ""}
+                  {s.error ? " — invalid file" : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <CapBar v={v} count={state.members.length} loading={validation.loading} />
+          {teamLevel.length > 0 && <Violations items={teamLevel} />}
+
+          <Recommend seasonId={seasonId} onApply={(t) => dispatch({ type: "set", members: fromTeam(t) })} current={state.members} />
+        </div>
+
+        <ol className="slots">
+          {state.members.map((m, i) => (
+            <li key={`${i}-${m.pokemon}`}>
+              <SlotCard
+                index={i}
+                member={m}
+                seasonId={seasonId}
+                violations={bySlot(i + 1)}
+                last={i === state.members.length - 1}
+                onReplace={() => setPicking(i)}
+              />
+              {picking === i && (
+                <PokemonPicker seasonId={seasonId} onPick={pick} onCancel={() => setPicking(null)} error={pickError}
+                  exclude={state.members.map((x) => x.pokemon)} title={`Replace ${prettyName(m.pokemon)}`} />
+              )}
+            </li>
           ))}
-        </select>
-      </label>
+          {state.members.length < TEAM_SIZE && (
+            <li>
+              {picking === state.members.length ? (
+                <PokemonPicker seasonId={seasonId} onPick={pick} onCancel={() => setPicking(null)} error={pickError}
+                  exclude={state.members.map((x) => x.pokemon)} title={`Add to slot ${state.members.length + 1}`} />
+              ) : (
+                <button type="button" className="slot-empty" onClick={() => setPicking(state.members.length)}>
+                  + Add Pokémon <span className="muted">(slot {state.members.length + 1} of {TEAM_SIZE})</span>
+                </button>
+              )}
+            </li>
+          )}
+        </ol>
 
-      <CapBar v={v} count={state.members.length} loading={validation.loading} />
-      {teamLevel.length > 0 && <Violations items={teamLevel} />}
-
-      <Recommend seasonId={seasonId} onApply={(t) => dispatch({ type: "set", members: fromTeam(t) })} current={state.members} />
-
-      <ol className="slots">
-        {state.members.map((m, i) => (
-          <li key={`${i}-${m.pokemon}`}>
-            <SlotCard
-              index={i}
-              member={m}
-              seasonId={seasonId}
-              violations={bySlot(i + 1)}
-              last={i === state.members.length - 1}
-              onReplace={() => setPicking(i)}
-            />
-            {picking === i && (
-              <PokemonPicker seasonId={seasonId} onPick={pick} onCancel={() => setPicking(null)} error={pickError}
-                exclude={state.members.map((x) => x.pokemon)} title={`Replace ${prettyName(m.pokemon)}`} />
-            )}
-          </li>
-        ))}
-        {state.members.length < TEAM_SIZE && (
-          <li>
-            {picking === state.members.length ? (
-              <PokemonPicker seasonId={seasonId} onPick={pick} onCancel={() => setPicking(null)} error={pickError}
-                exclude={state.members.map((x) => x.pokemon)} title={`Add to slot ${state.members.length + 1}`} />
-            ) : (
-              <button type="button" className="slot-empty" onClick={() => setPicking(state.members.length)}>
-                + Add Pokémon <span className="muted">(slot {state.members.length + 1} of {TEAM_SIZE})</span>
-              </button>
-            )}
-          </li>
-        )}
-      </ol>
-
-      <ExportImport team={team} legal={!!v?.legal && state.members.length === TEAM_SIZE} label={label}
-        onImport={(members) => dispatch({ type: "set", members })} onClear={() => dispatch({ type: "set", members: [] })} />
+        <ExportImport team={team} legal={!!v?.legal && state.members.length === TEAM_SIZE} label={label}
+          onImport={(members) => dispatch({ type: "set", members })} onClear={() => dispatch({ type: "set", members: [] })} />
+      </div>
     </section>
   );
 }

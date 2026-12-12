@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import PokemonPage from "./PokemonPage";
 import { TeamProvider } from "../team/TeamContext";
 import { multiplierLabel, statTier } from "../components/pokemon";
@@ -33,6 +33,11 @@ function mockApi() {
     return new Response(JSON.stringify(body), { status: 200 });
   }));
   return calls;
+}
+
+function Where() {
+  const loc = useLocation();
+  return <span data-testid="where">{loc.pathname + loc.search}</span>;
 }
 
 function renderAt(path: string) {
@@ -74,6 +79,22 @@ describe("PokemonPage", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: "Damaging only" }));
     expect(screen.getByText("Swords Dance")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Garchomp Mega" }).getAttribute("href")).toBe("/pokemon/garchomp-mega");
+  });
+
+  it("moves a species-name URL to the default form's name, keeping the chips", async () => {
+    const calls = mockApi();
+    vi.stubGlobal("scrollTo", () => {});
+    render(
+      <MemoryRouter initialEntries={["/pokemon/Garchomp?but=faster"]}>
+        <TeamProvider>
+          <Routes>
+            <Route path="/pokemon/:name" element={<><PokemonPage /><Where /></>} />
+          </Routes>
+        </TeamProvider>
+      </MemoryRouter>,
+    );
+    await waitFor(() => expect(screen.getByTestId("where").textContent).toBe("/pokemon/garchomp?but=faster"));
+    expect(calls.some((u) => u.includes("/api/pokemon/garchomp/related") && u.includes("but=faster"))).toBe(true);
   });
 
   it("asks for related Pokémon with the chosen modifiers and keeps them on the links", async () => {

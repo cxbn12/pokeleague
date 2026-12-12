@@ -18,6 +18,7 @@ export default function App() {
         </Routes>
       </main>
       <nav className="tabbar" aria-label="Main">
+        <span className="brand" aria-hidden="true">PokéLeague</span>
         <NavLink to="/" end>Search</NavLink>
         <NavLink to="/team">Team</NavLink>
         <NavLink to="/battle">Battle</NavLink>

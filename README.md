@@ -10,7 +10,7 @@ team under unseen Season 2 rules in about 110 s on 2 vCPU / 4 GB.
 | Season 1 team | Pawmot (lead), Mimikyu, Metang, Hydreigon, Haunter, Rillaboom: [`season1-team.json`](season1-team.json) |
 | Expected win rate in a full game engine | **42%** [38–46%] against our deliberately hard held-out pool, measured in Showdown's engine (see [Optimisation](#3-optimisation)) |
 | Season 2 (unseen rules) | Legal team in 110 s on 2 vCPU / 4 GB, first legal team after 0.1 s ([`reports/bench.md`](reports/bench.md)) |
-| Tests | 255 backend (pytest), 22 frontend (vitest), plus a smoke test of the running stack |
+| Tests | 257 backend (pytest), 23 frontend (vitest), plus a smoke test of the running stack |
 
 ## Quick start
 
@@ -105,7 +105,6 @@ our own engine.
 | Move-set changes in the hill-climb | The scoring stage picks moves per member. Changing members and order moved the win rate more per second of search. |
 | Accounts, ladders, saved teams on the server | Not needed to show the core flows. Teams live in the browser (localStorage) and export to JSON. |
 | A production queue (Redis, separate workers) | Locally a bounded process pool does the same job with less to run. The production plan below keeps the same interface. |
-| A desktop-specific layout | Mobile-first single column at all widths. It works on a laptop, just with unused space. |
 
 **Questions for Mina**
 
@@ -137,7 +136,7 @@ our own engine.
 
 **Why the UI works this way**
 
-- **Mobile-first:** fans browse on phones. One 420 px column, 44 px tap targets and a bottom tab bar, in plain CSS with no component library.
+- **Mobile-first:** fans browse on phones. One 420 px column, 44 px tap targets and a bottom tab bar, in plain CSS with no component library. From 960 px the same pages use the width: a top bar, a search sidebar with a results grid, a two-column detail page, team controls beside a 2×3 slot grid, and the battle and league run side by side. The reading order is the same on both.
 - **"Like this one, but…":** people browse by comparison ("Garchomp but faster"), not by numeric ranges. Similarity is type overlap (Jaccard) plus stat-profile cosine, 50/50. The chips are hard filters, and the score only orders what passes. A short reason says why each result is there.
 - **Live cap counters:** the cumulative caps are where people go wrong, so the counter shows each threshold as you edit, using the same validator as the export.
 - **Explanations built from events:** the engine records structured events (moves, damage, effectiveness, turn-order reason, KOs). The summary is assembled only from those, with turn links. It never claims "if you had used X", because the engine did not play that.
@@ -296,8 +295,7 @@ month) with a queue alert, moving to managed containers when sustained usage jus
 3. **Let the hill-climb change moves and abilities**, not only members and order, and try a smarter battle policy to check how sensitive the team is to the opponents' bot.
 4. **Run a larger and more realistic opponent pool:** teams sampled from real usage statistics, reported separately for "Season 1 entrants" and "anything goes".
 5. **Cache headers for browse responses** (they only change with the snapshot), so a CDN can absorb most of the launch traffic.
-6. **A wider layout for desktop screens** (results grid, side-by-side detail), and accept species names in URLs: `/pokemon/mimikyu` today returns 404 because the default form is `mimikyu-disguised`.
-7. **Accounts and saved teams**, then a season ladder.
+6. **Accounts and saved teams**, then a season ladder.
 
 ## Repository layout
 

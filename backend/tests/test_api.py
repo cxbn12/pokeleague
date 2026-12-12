@@ -150,6 +150,18 @@ def test_seasons_fall_back_to_a_second_folder(tmp_path, monkeypatch):
     assert "s2-live" in st.seasons.ids()
 
 
+def test_species_name_finds_the_default_form(client):
+    """/pokemon/mimikyu used to 404: the default form is named mimikyu-disguised."""
+    r = client.get("/api/pokemon/mimikyu")
+    assert r.status_code == 200 and r.json()["name"] == "mimikyu-disguised"
+    assert client.get("/api/pokemon/Aegislash").json()["name"] == "aegislash-shield"
+    assert client.get("/api/pokemon/mimikyu/related").status_code == 200
+    assert client.get("/api/pokemon/mimikyu/default-set").json()["pokemon"] == "mimikyu-disguised"
+    # an exact form name still wins, and unknown names still 404
+    assert client.get("/api/pokemon/mimikyu-busted").json()["name"] == "mimikyu-busted"
+    assert client.get("/api/pokemon/notamon").status_code == 404
+
+
 # ---------------------------------------------------------------- recommend
 def test_recommend_serves_the_precomputed_export(client):
     r = client.post("/api/recommend", json={}).json()

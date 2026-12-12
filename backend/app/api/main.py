@@ -115,7 +115,7 @@ def create_app(state: AppState | None = None, runs: LeagueRuns | None = None) ->
         return season_or_error(s, season_id or team.season)
 
     def mon_or_404(s: AppState, name: str):
-        mon = s.dex.mon(name.lower())
+        mon = s.dex.lookup(name)       # also accepts a species name, e.g. mimikyu -> mimikyu-disguised
         if mon is None:
             raise HTTPException(404, f"unknown Pokémon '{name}'")
         return mon

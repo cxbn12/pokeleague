@@ -1,5 +1,6 @@
 /* Mobile first: one 360–420 px column, thumb-sized targets, a bottom tab bar.
-   Plain CSS, no component library. */
+   From 960 px (laptops) the same pages use the width: a top bar, side-by-side panels and
+   grids, in the same reading order. Plain CSS, no component library. */
 :root {
   --bg: #f6f7fb;
   --card: #fff;
@@ -42,6 +43,7 @@ button, input, select { font: inherit; }
   text-decoration: none; color: var(--muted); font-weight: 600;
 }
 .tabbar a.active { color: var(--accent); background: #e8eefc; }
+.brand { display: none; }
 
 /* ---- search */
 .search-head { position: sticky; top: 0; background: var(--bg); padding-bottom: 0.5rem; z-index: 1; }
@@ -220,3 +222,47 @@ button.link { border: 0; background: none; color: var(--accent); padding: 0.4rem
 .rates td:last-child { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
 .rate-bar { display: inline-block; width: 4.5rem; height: 0.5rem; margin-right: 0.4rem; background: #eef0f5; border-radius: 999px; overflow: hidden; vertical-align: middle; }
 .rate-bar span { display: block; height: 100%; background: var(--accent); }
+
+/* ---- wide screens: same content and order, laid out side by side */
+@media (min-width: 960px) {
+  :root { --wide: 1160px; }
+  .app { max-width: none; }
+  .page { max-width: var(--wide); margin: 0 auto; padding: calc(var(--tap) + 2.25rem) 1.5rem 2.5rem; }
+
+  .tabbar {
+    top: 0; bottom: auto; z-index: 10; justify-content: flex-start; align-items: center; gap: 0.5rem;
+    border-top: 0; border-bottom: 1px solid var(--line);
+    padding: 0.4rem max(1.5rem, calc((100% - var(--wide)) / 2 + 1.5rem));
+  }
+  .tabbar a { flex: 0 0 auto; padding: 0 1.1rem; }
+  .brand { display: block; font-weight: 800; font-size: 1.1rem; margin-right: 1.25rem; }
+  .search-head, .capbar { top: calc(var(--tap) + 0.8rem); }
+  .turn { scroll-margin: 7rem; }
+
+  /* search: filters on the left, a grid of results on the right */
+  .search { display: grid; grid-template-columns: 300px 1fr; column-gap: 1.5rem; align-items: start; }
+  .search-head { grid-column: 1 / -1; position: static; }
+  .filters { position: sticky; top: calc(var(--tap) + 1.5rem); }
+  .filters .row { flex-wrap: wrap; }
+  .search-results .count { margin-top: 0.25rem; }
+  .search-results .results { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.75rem; }
+
+  /* detail: facts on the left, "like this one" and moves on the right */
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; align-items: start; }
+  .detail-main .panel:first-of-type { margin-top: 0; }
+  .detail-side > .panel:first-child { margin-top: 0; }
+  .detail-side .results { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+
+  /* team: rules, caps and recommend beside a 2 x 3 grid of slots; export below the controls */
+  .team-grid { display: grid; grid-template-columns: 390px 1fr; grid-template-rows: auto 1fr; column-gap: 1.5rem; align-items: start; }
+  .team-side { grid-column: 1; grid-row: 1; }
+  .team-grid > .slots { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .team-grid > .export { grid-column: 1; grid-row: 2; }
+  .slots > li:has(.picker) { grid-column: 1 / -1; }
+  .team-side .field:first-child { margin-top: 0; }
+
+  /* battle: one battle and the league run side by side */
+  .battle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  .battle-grid > .panel { margin-top: 0; }
+  .battle-grid .row { justify-content: flex-start; }
+}
